@@ -967,6 +967,12 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
     var q = '?cat=' + state.cat + (extra || '');
     if (window.history && history.replaceState) history.replaceState(null, '', q);
   }
+  // "Refrigerator Rankings by Ben's Appliances" once a category is picked or linked (the bare home page keeps its title).
+  var BASE_TITLE = document.title;
+  function catTitle(cat) {
+    var c = INDEX.categories.filter(function (x) { return x.cat === cat; })[0];
+    if (c && /^Appliance /.test(BASE_TITLE)) document.title = BASE_TITLE.replace(/^Appliance/, c.label.replace(/s$/, ''));
+  }
 
   /* ---------- details: Skulytics photos, size, highlights, documents, specs, every store's offer ---------- */
   var det = $('#detDlg'), detCache = {};
@@ -1041,7 +1047,7 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   /* ---------- events ---------- */
   $('#tabs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]'); if (!b || b.dataset.cat === state.cat) return;
-    load(b.dataset.cat); setUrl();
+    load(b.dataset.cat); setUrl(); catTitle(b.dataset.cat);
   });
   $('#filters').addEventListener('click', function (e) {
     var c = e.target.closest('.chip');
@@ -1098,7 +1104,19 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   // ?cat=<category>&item=<row id>&style=<type>&store=<store> (video descriptions, deals posts).
   var qs = {};
   location.search.replace(/^\?/, '').split('&').forEach(function (p) { if (!p) return; var kv = p.split('='); qs[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' ')); });
-  var first = INDEX.categories.some(function (c) { return c.cat === qs.cat; }) ? qs.cat : INDEX.categories[0].cat;
+  // Also ?category= and #hash, in the old rankings site's words (YouTube: ?category=fridges, ?category=cooking).
+  // Case-insensitive, '-' = '_'; anything unknown falls through to the first tab.
+  var ALIAS = { fridge: 'refrigerator', fridges: 'refrigerator', refrigerators: 'refrigerator', refrigeration: 'refrigerator',
+    cooking: 'range', ranges: 'range', stove: 'range', stoves: 'range', oven: 'range', ovens: 'range', cooktops: 'cooktop',
+    wall_ovens: 'wall_oven', walloven: 'wall_oven', wallovens: 'wall_oven', washers: 'washer', washing_machine: 'washer',
+    washing_machines: 'washer', dryers: 'dryer', dishwashers: 'dishwasher', microwaves: 'microwave' };
+  function catFrom(v) {
+    v = String(v || '').trim().toLowerCase().replace(/-/g, '_'); v = ALIAS[v] || v;
+    return INDEX.categories.some(function (c) { return c.cat === v; }) ? v : '';
+  }
+  var asked = catFrom(qs.cat) || catFrom(qs.category) || catFrom(location.hash.replace(/^#/, ''));
+  var first = asked || INDEX.categories[0].cat;
+  if (asked) catTitle(asked);
   load(first, function () {
     if (qs.style) { state.f.styles.add(qs.style); document.querySelectorAll('#filters [data-val]').forEach(function (c) { if (c.dataset.val === qs.style) c.setAttribute('aria-pressed', 'true'); }); }
     if (qs.store && STORES[qs.store]) {
