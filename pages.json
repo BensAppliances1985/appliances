@@ -1,5 +1,5 @@
 {
-"built": "2026-11-28T04:19:37+00:00",
+"built": "2026-12-07T21:24:51+00:00",
 "pages": [
 "cooktops/",
 "cooktops/bosch-ngm8059uc/",
@@ -44,7 +44,6 @@
 "cooktops/kitchenaid-kces550h/",
 "cooktops/kitchenaid-kces556h/",
 "cooktops/kitchenaid-kcgd500gss/",
-"cooktops/kitchenaid-kcgs556ess/",
 "cooktops/kitchenaid-kcig556j/",
 "cooktops/lg-cbgj3023/",
 "cooktops/lg-cbgj3623/",
@@ -66,6 +65,10 @@
 "cooktops/whirlpool-wce77us0h/",
 "cooktops/whirlpool-wce77us6h/",
 "cooktops/whirlpool-wcg55us0h/",
+"cooktops/whirlpool-wcg55us6hs/",
+"cooktops/whirlpool-wcg77us0hs/",
+"cooktops/whirlpool-wcg97us0hs/",
+"cooktops/whirlpool-wcg97us6hs/",
 "cooktops/whirlpool-wcgk5030p/",
 "cooktops/whirlpool-wcgk5036p/",
 "cooktops/whirlpool-wcgk7030ps/",
@@ -754,7 +757,6 @@
 "ranges/lg-lsil6336xe/",
 "ranges/lg-ltel7337/",
 "ranges/lg-ltgl6937/",
-"ranges/lg-lutd4919sn/",
 "ranges/maytag-mer4800pz/",
 "ranges/maytag-met8800fz/",
 "ranges/maytag-mfes4030r/",
@@ -871,7 +873,6 @@
 "ranges/zline-sgrz30/",
 "refrigerators/",
 "refrigerators/amana-abb1924br/",
-"refrigerators/amana-abb2224br/",
 "refrigerators/amana-art308ffdb/",
 "refrigerators/amana-asi2175gr/",
 "refrigerators/amana-asi2575gr/",
@@ -1057,7 +1058,6 @@
 "refrigerators/lg-lrmdc2306s/",
 "refrigerators/lg-lrmds3006/",
 "refrigerators/lg-lrmvc2306/",
-"refrigerators/lg-lrmvs3006s/",
 "refrigerators/lg-lrmxs2806s/",
 "refrigerators/lg-lrmxs3006s/",
 "refrigerators/lg-lrsos2706/",
@@ -1207,7 +1207,6 @@
 "wall-ovens/bosch-hblp451/",
 "wall-ovens/bosch-hblp651/",
 "wall-ovens/cafe-ckd70dp2zs1/",
-"wall-ovens/cafe-cks70dp2ns1/",
 "wall-ovens/cafe-cks70dp2zs1/",
 "wall-ovens/cafe-ctc912p2ns1/",
 "wall-ovens/cafe-ctd70dp2ns1/",
@@ -1431,5 +1430,11 @@
 "washers/whirlpool-wtw6157p/",
 "washers/whirlpool-wtw8127l/"
 ],
-"gone": []
+"gone": [
+"cooktops/kitchenaid-kcgs556ess/",
+"ranges/lg-lutd4919sn/",
+"refrigerators/amana-abb2224br/",
+"refrigerators/lg-lrmvs3006s/",
+"wall-ovens/cafe-cks70dp2ns1/"
+]
 }
