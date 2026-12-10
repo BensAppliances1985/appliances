@@ -1,5 +1,5 @@
 {
-"built": "2026-12-07T21:24:51+00:00",
+"built": "2026-12-10T22:04:22+00:00",
 "pages": [
 "cooktops/",
 "cooktops/bosch-ngm8059uc/",
@@ -235,6 +235,7 @@
 "dryers/ge-gtx33easkww/",
 "dryers/ge-gtx33gaskww/",
 "dryers/ge-gtx38easwws/",
+"dryers/ge-gtx52easpwb/",
 "dryers/ge-profile-pfd87es/",
 "dryers/ge-profile-pfd87gs/",
 "dryers/ge-profile-pfd95espw/",
@@ -873,6 +874,7 @@
 "ranges/zline-sgrz30/",
 "refrigerators/",
 "refrigerators/amana-abb1924br/",
+"refrigerators/amana-abb2224br/",
 "refrigerators/amana-art308ffdb/",
 "refrigerators/amana-asi2175gr/",
 "refrigerators/amana-asi2575gr/",
@@ -885,7 +887,6 @@
 "refrigerators/bosch-b36fd52sn/",
 "refrigerators/bottom-freezer/",
 "refrigerators/cafe-cfe28tp2ms1/",
-"refrigerators/cafe-cfe28tp3md1/",
 "refrigerators/cafe-cfe28tp4mw2/",
 "refrigerators/cafe-cge29dm5ts5/",
 "refrigerators/cafe-cje23dm5ws5/",
@@ -1059,7 +1060,6 @@
 "refrigerators/lg-lrmds3006/",
 "refrigerators/lg-lrmvc2306/",
 "refrigerators/lg-lrmxs2806s/",
-"refrigerators/lg-lrmxs3006s/",
 "refrigerators/lg-lrsos2706/",
 "refrigerators/lg-lrsxc2306s/",
 "refrigerators/lg-lrtls2403s/",
@@ -1380,7 +1380,6 @@
 "washers/maytag-mtw7405rr/",
 "washers/maytag-mvw4005sw/",
 "washers/maytag-mvw4505mw/",
-"washers/maytag-mvw5430mw/",
 "washers/maytag-mvw7232hw/",
 "washers/maytag-mvwp585gw/",
 "washers/maytag-mvwp586gw/",
@@ -1433,8 +1432,10 @@
 "gone": [
 "cooktops/kitchenaid-kcgs556ess/",
 "ranges/lg-lutd4919sn/",
-"refrigerators/amana-abb2224br/",
+"refrigerators/cafe-cfe28tp3md1/",
 "refrigerators/lg-lrmvs3006s/",
-"wall-ovens/cafe-cks70dp2ns1/"
+"refrigerators/lg-lrmxs3006s/",
+"wall-ovens/cafe-cks70dp2ns1/",
+"washers/maytag-mvw5430mw/"
 ]
 }
