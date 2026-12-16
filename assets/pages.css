@@ -474,6 +474,16 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
 .fr-price s { font-size: 14px; color: var(--muted); }
 .fr-price .at { font-size: 13px; color: var(--muted); }
 .soon-tag { font-size: 12px; font-weight: 800; background: var(--red-tint); color: var(--ink); border-radius: 5px; padding: 1px 7px; white-space: nowrap; }
+/* Ben, 2026-12-16: "New design" (washer_db/owner_blend.py: a design under a year on the market; early scores run high).
+   Gold stripe + tint on the row, gold pill with a sparkle; a bigger pill and a note in Details and on model pages. */
+.fr.nd-row { background: #FFFBEA; box-shadow: inset 5px 0 0 var(--gold); }
+.nd-badge { display: inline-flex; justify-self: start; align-self: flex-start; width: max-content; max-width: 100%; align-items: center; gap: 6px; background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 900;
+  letter-spacing: .05em; text-transform: uppercase; line-height: 1; border-radius: 999px; padding: 5px 11px 5px 8px; white-space: nowrap;
+  box-shadow: 0 1px 0 rgba(14, 42, 87, .25), 0 0 0 2px rgba(255, 200, 61, .35); }
+.nd-badge svg { flex: none; }
+.nd-badge .nd-since { font-weight: 700; letter-spacing: .02em; text-transform: none; padding-left: 7px; border-left: 1.5px solid rgba(14, 42, 87, .35); }
+.nd-badge.nd-lg { font-size: 14px; padding: 7px 14px 7px 10px; gap: 8px; }
+.nd-note { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--navy); }
 .fr-price .rebate-tag { font-size: 12px; font-weight: 800; background: var(--blue-tint); color: var(--blue-hover); border-radius: 5px; padding: 1px 7px; }
 .fr-acts { display: grid; gap: 6px; grid-column: 3 / -1; grid-template-columns: auto 1fr auto; align-items: center; }
 .fr-acts .others { display: flex; flex-wrap: wrap; gap: 2px 12px; }
@@ -617,4 +627,60 @@ a.ph { text-decoration: none; }
 /* Ben, 2026-11-28: these pages have no hero card, so the Black Friday Deals button stays in the phone header. */
 @media (max-width: 720px) {
   .top nav a.deals-nav { display: flex; padding: 0 10px; }
+}
+
+/* Owner review card on model pages (build_finder_pages.py review_card; spec REVIEW_CARD_HANDOFF.md). All classes rc-. */
+.rc-card { gap: 14px; }
+.rc-top h2 { margin: 0; font-size: 26px; font-weight: 900; font-stretch: 78%; text-transform: uppercase; color: var(--navy); line-height: 1.1; }
+.rc-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rc-badge { font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: var(--radius-sm); }
+.rc-badge.rc-up { background: var(--green-tint); color: var(--green-ink); }
+.rc-badge.rc-down { background: var(--red-tint); color: var(--red); }
+.rc-hero { display: flex; align-items: baseline; gap: 12px; }
+.rc-hero b { font-size: 64px; font-weight: 900; font-stretch: 80%; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
+.rc-hero span { font-size: 17px; font-weight: 700; color: var(--muted); }
+.rc-split { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.rc-split i, .rc-key i { display: block; }
+.rc-s { background: var(--green); } .rc-m { background: #B3BCC9; } .rc-d { background: var(--red); }
+.rc-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+.rc-key span { display: inline-flex; align-items: center; gap: 6px; }
+.rc-key i { width: 10px; height: 10px; border-radius: 2px; }
+.rc-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rc-tile { background: var(--raised); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 12px 14px; display: grid; gap: 2px; }
+.rc-tile small { font-size: 14px; color: var(--muted); font-weight: 700; }
+.rc-tile b { font-size: 28px; font-weight: 900; font-stretch: 80%; color: var(--text); font-variant-numeric: tabular-nums; }
+.rc-tile span { font-size: 13px; color: var(--muted); }
+.rc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.rc-card h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); }
+.rc-ok, .rc-no { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 13px; color: #fff; vertical-align: 1px; }
+.rc-ok { background: var(--green); } .rc-no { background: var(--red); }
+.rc-avgnote { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.rc-avgnote em, .rc-track em { display: block; width: 2px; height: 16px; background: var(--muted); }
+.rc-rows { display: grid; }
+.rc-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 48px; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.rc-row b { text-align: right; font-variant-numeric: tabular-nums; }
+.rc-track { position: relative; height: 10px; background: var(--track); border-radius: 5px; }
+.rc-track i { position: absolute; left: 0; top: 0; height: 10px; border-radius: 0 5px 5px 0; }
+.rc-track em { position: absolute; top: -3px; }
+.rc-g { background: var(--green); } .rc-r { background: var(--red); }
+.rc-time { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 10px; }
+.rc-chart { display: flex; align-items: flex-end; gap: 16px; height: 190px; padding: 0 24px; border-bottom: 1px solid var(--border); }
+.rc-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.rc-col b { font-size: 17px; font-weight: 800; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.rc-col i { display: block; width: min(72px, 80%); background: var(--green); border-radius: 4px 4px 0 0; }
+.rc-col span { position: absolute; bottom: -24px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.rc-time { padding-bottom: 26px; }
+.rc-br { display: none; }
+@media (max-width: 640px) {
+  .rc-tiles { gap: 6px; }
+  .rc-tile { padding: 10px; }
+  .rc-tile small { font-size: 12px; line-height: 1.25; }
+  .rc-tile b { font-size: 22px; }
+  .rc-tile span { font-size: 12px; line-height: 1.25; }
+  .rc-br { display: inline; }
+  .rc-col span { bottom: -38px; font-size: 12px; line-height: 1.2; text-align: center; }
+  .rc-time { padding-bottom: 40px; }
+  .rc-row { grid-template-columns: 120px minmax(0, 1fr) 40px; font-size: 14px; }
+  .rc-hero b { font-size: 52px; }
+  .rc-chart { padding: 0 4px; gap: 8px; }
 }
