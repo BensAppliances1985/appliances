@@ -55,6 +55,42 @@ a:hover { color: var(--blue-hover); }
 .lbl { font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
 .sw { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); display: inline-block; flex: none; }
 .schip { padding: 3px 8px; border-radius: 5px; background: var(--gold); color: var(--navy); font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.schip.sc-hi { background: var(--green); color: #fff; }
+.schip.sc-mid { background: var(--blue); color: #fff; }
+.schip.sc-avg { background: #B45309; color: #fff; }
+.schip.sc-low { background: var(--red); color: #fff; }
+.sc-tier { font-size: 12px; font-weight: 800; line-height: 1.1; }
+.sc-tier.sc-hi { color: var(--green-ink); }
+.sc-tier.sc-mid { color: var(--blue-hover); }
+.sc-tier.sc-avg { color: #92400E; }
+.sc-tier.sc-low { color: var(--red); }
+.sub-line { font-size: 14px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.sw-row { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; vertical-align: middle; }
+.sw-btn { width: 17px; height: 17px; padding: 0; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; display: inline-block; flex: none; background: var(--track); transition: transform .1s ease, border-color .1s ease; }
+.sw-btn:hover { border-color: var(--navy); transform: scale(1.12); }
+.sw-btn[aria-pressed=true] { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-tint); }
+.rc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.rc-t { font-size: 12.5px; font-weight: 700; border-radius: 5px; padding: 2px 7px; white-space: nowrap; line-height: 1.25; }
+.rc-t.pro { background: var(--green-tint); color: var(--green-ink); }
+.rc-t.con { background: #FEF3C7; color: #92400E; }
+.rc-line { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.rc-line b { color: var(--text); }
+.rc-line .rc-up { color: var(--green-ink); font-weight: 800; }
+.rc-line .rc-dn { color: var(--red); font-weight: 800; }
+.det-rc { border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 12px 14px; display: grid; gap: 8px; background: var(--raised); }
+.det-rc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.det-rc-top b { font-size: 16px; font-weight: 900; color: var(--navy); }
+.det-rc-stats { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.det-rc-stats b { color: var(--text); }
+.det-acc { border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--surface); }
+.det-acc > summary { list-style: none; cursor: pointer; padding: 10px 14px; font-size: 15px; font-weight: 800; color: var(--blue); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.det-acc > summary::-webkit-details-marker { display: none; }
+.det-acc > summary::after { content: "Show ▾"; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.det-acc[open] > summary::after { content: "Hide ▴"; }
+.det-acc > summary:hover { background: var(--raised); border-radius: var(--radius-sm); }
+.det-acc-body { padding: 10px 14px 14px; border-top: 1px solid var(--rule); }
+.det-specs-acc { grid-column: 1 / -1; }
+.det-raw-title { font-size: 13px; color: var(--muted); margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
 .ob { font-size: 12px; font-weight: 800; background: var(--red-tint); color: var(--red); border-radius: 5px; padding: 1px 6px; margin-left: 6px; white-space: nowrap; }
 
 /* utility strip, top bar */
@@ -89,8 +125,22 @@ a.kicker:hover { color: #fff; text-decoration: underline; }
 .hero p { font-size: 18px; color: var(--on-navy); max-width: 36ch; }
 .hero .disc { font-size: 13px; color: var(--on-navy-muted); }
 
-.wrap { max-width: 1280px; margin: 0 auto; padding: 24px 24px 64px; display: grid; gap: 24px; }
-.stale { background: var(--red-tint); color: var(--red); border: 1px solid #F3C4BF; border-radius: var(--radius-sm); padding: 10px 14px; font-weight: 600; font-size: 15px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 24px 24px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.wrap > * { min-width: 0; }
+.stale { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: var(--radius-sm); padding: 10px 14px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+.stale::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex: none; }
+.top nav a.rank-nav { background: rgba(255,255,255,.14); color: #fff; padding: 0 14px; border-radius: var(--radius-sm); font-weight: 800; }
+.top nav a.rank-nav:hover { background: #fff; color: var(--navy); text-decoration: none; }
+.foot-p { font-size: 15px; color: var(--on-navy); margin: 0 0 8px; }
+.foot-det { font-size: 14px; color: var(--on-navy-muted); }
+.foot-det > summary { cursor: pointer; font-weight: 700; color: #fff; list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
+.foot-det > summary::-webkit-details-marker { display: none; }
+.foot-det > summary::after { content: "▾"; }
+.foot-det[open] > summary::after { content: "▴"; }
+.foot-det ul { margin-top: 8px; font-size: 13.5px; color: var(--on-navy-muted); }
+.minis svg, .noimg svg { width: 32px; height: 32px; color: #8A96A8; display: block; margin: 0 auto; }
+.t.noimg { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.t.noimg svg { width: 44px; height: 44px; }
 
 /* budget band */
 .band { padding: 20px 22px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px 40px; box-shadow: 0 2px 0 rgba(14,42,87,.06); }
@@ -248,10 +298,10 @@ button.t, button.ph { cursor: zoom-in; }
 .items > summary h3 { font-size: 20px; font-weight: 900; }
 .items[open] > summary .chev { transform: rotate(180deg); }
 .rows { list-style: none; margin: 0; padding: 0; }
-.row { border-top: 1px solid var(--rule); padding: 18px 22px; display: grid; grid-template-columns: 96px minmax(0, 1fr) 150px 130px 170px; grid-template-areas: "ph main score price acts"; gap: 18px; align-items: center; }
-.row > .ph { grid-area: ph; }
-.ph { width: 96px; height: 96px; padding: 6px; border: 0; border-radius: var(--radius-sm); background: var(--raised); display: grid; place-items: center; }
-.ph img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.row { border-top: 1px solid var(--rule); padding: 18px 22px; display: grid; grid-template-columns: 112px minmax(0, 1fr) 150px 130px 170px; grid-template-areas: "ph main score price acts"; gap: 18px; align-items: center; }
+.row > .ph { grid-area: ph; width: 112px; height: 118px; }
+.ph { width: 96px; height: 96px; padding: 6px; border: 0; border-radius: var(--radius-sm); background: var(--raised); display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
+.ph img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .ph.noimg { font-size: 12px; color: var(--muted); font-weight: 700; text-align: center; }
 .row-main { grid-area: main; display: grid; gap: 4px; min-width: 0; justify-items: start; }
 .kind { padding: 3px 8px; border-radius: 5px; background: var(--blue-tint); color: var(--blue-hover); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
@@ -267,6 +317,10 @@ button.t, button.ph { cursor: zoom-in; }
 .sbar { display: flex; align-items: center; gap: 8px; }
 .bar { flex: 1 1 auto; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--navy); }
+.bar i.sc-hi { background: var(--green); }
+.bar i.sc-mid { background: var(--blue); }
+.bar i.sc-avg { background: #D97706; }
+.bar i.sc-low { background: var(--red); }
 .row-price { grid-area: price; display: grid; justify-items: end; gap: 2px; font-variant-numeric: tabular-nums; }
 .row-price b { font-size: 26px; font-weight: 900; font-stretch: 80%; line-height: 1.1; }
 .row-price s { font-size: 14px; color: var(--muted); }
@@ -463,23 +517,106 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
 .hero.slim .in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 .hero.slim .hero-art { height: 250px; }
 .hero.slim h1 { font-size: 52px; }
-.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; min-width: 0; padding-bottom: 4px; scrollbar-width: thin; }
 .tabs button { flex: none; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); font-weight: 800; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .tabs button small { font-weight: 700; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .tabs button:hover { border-color: var(--navy); }
 .tabs button[aria-pressed=true] { background: var(--navy); color: #fff; border-color: var(--navy); }
 .tabs button[aria-pressed=true] small { color: var(--on-navy-muted); }
-.tools { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; }
-.tools input[type=search] { flex: 1 1 240px; height: 44px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 0 12px; font: inherit; background: var(--surface); }
-.tools select { width: auto; min-width: 180px; }
-.tools .count { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; margin-left: auto; }
+.tools { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.tools .count { color: var(--muted); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tools-r { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cmp-quick { border: 1.5px solid var(--blue); background: var(--surface); color: var(--blue); border-radius: var(--radius-sm); padding: 6px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
+.cmp-quick:hover { background: var(--blue-tint); }
+/* Step 2: Top Picks strip */
+.picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.picks-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.picks-h h2 { font-size: 22px; font-weight: 900; font-stretch: 76%; color: var(--navy); text-transform: uppercase; letter-spacing: .01em; }
+.picks-h span { font-size: 13px; color: var(--muted); font-weight: 600; }
+.picks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; min-width: 0; }
+.pick-c { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow: hidden; }
+.pick-c.pick-1 { border-color: rgba(19, 122, 80, .45); box-shadow: 0 2px 10px rgba(14, 42, 87, .05); }
+.pick-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pick-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.pick-tag.p-over { background: var(--green-tint); color: var(--green-ink); }
+.pick-tag.p-val { background: var(--blue-tint); color: var(--blue-hover); }
+.pick-tag.p-bud { background: #FEF3C7; color: #92400E; }
+.pick-mid { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.pick-mid .ph { width: 88px; height: 96px; padding: 6px; flex: none; overflow: hidden; background: var(--surface); border: 1px solid var(--rule); }
+.pick-info { display: grid; gap: 3px; min-width: 0; flex: 1 1 auto; }
+.pick-info a { color: var(--navy); font-weight: 800; font-size: 16px; line-height: 1.2; text-decoration: none; overflow-wrap: anywhere; }
+.pick-info a:hover { color: var(--blue-hover); text-decoration: underline; }
+.pick-pr { font-size: 15px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+.pick-pr small { font-weight: 600; color: var(--muted); font-size: 13px; margin-left: 4px; }
+.pick-acts { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pick-acts .lnk-det { border: 0; background: none; color: var(--blue); font-weight: 800; font-size: 13.5px; cursor: pointer; padding: 4px 0; text-align: left; }
+.pick-acts .lnk-det:hover { text-decoration: underline; }
+/* Step 2: Horizontal Fit Filter Bar (replaces nested-scroll sidebar) */
+.fbar { padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.fbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
+.fbar-row input[type=search] { flex: 1 1 210px; min-width: 0; max-width: 100%; height: 42px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 0 12px; font: inherit; font-size: 15px; background: var(--raised); }
+.fbar-row input[type=search]:focus { background: var(--surface); }
+.fbar-row select { width: auto; height: 42px; font-size: 14px; padding: 0 10px; }
+.fbar-styles { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: thin; }
+.fbar-styles .chip { flex: none; min-height: 38px; padding: 4px 12px; font-size: 14px; }
+.more-f-btn { height: 42px; padding: 0 14px; border: 1.5px solid var(--border); background: var(--surface); color: var(--navy); border-radius: var(--radius-sm); font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.more-f-btn:hover, .more-f-btn[aria-expanded=true] { border-color: var(--navy); background: var(--raised); }
+.more-f-btn .f-cnt { background: var(--blue); color: #fff; border-radius: 999px; font-size: 12px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+.fbar-panel { border-top: 1px solid var(--rule); padding-top: 14px; display: grid; gap: 16px; }
+.fbar-panel[hidden] { display: none; }
+.fbar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; align-items: start; }
+.fbar-col h3 { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--navy); margin-bottom: 8px; }
+.fbar-col .frow { margin-top: 8px; }
+.fbar-col .frow:first-of-type { margin-top: 0; }
+.fbar-col select { height: 38px; font-size: 14px; }
+.fbar-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); padding-top: 10px; }
+.fbar-foot .reset { margin-top: 0; }
+.af-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.af-chip { border: 1px solid var(--blue); background: var(--blue-tint); color: var(--blue-hover); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.af-chip:hover { background: var(--blue); color: #fff; }
+/* Step 2: Compare button, Sticky Compare Tray & Modal */
+.fr-btns { display: flex; align-items: center; gap: 8px; justify-self: end; }
+.cmp-btn { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.cmp-btn:hover { border-color: var(--navy); background: var(--raised); }
+.cmp-btn[aria-pressed=true] { border-color: var(--blue); background: var(--blue-tint); color: var(--navy); }
+.pick-acts .cmp-btn { min-height: 34px; padding: 0 10px; font-size: 13px; }
+.fr.in-cmp { box-shadow: inset 4px 0 0 var(--blue); background: #F8FBFF; }
+.fr.nd-row.in-cmp { box-shadow: inset 5px 0 0 var(--blue); }
+.cmp-tray { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30; width: min(920px, calc(100vw - 24px)); background: var(--navy); color: #fff; border: 1.5px solid var(--navy-soft); border-radius: var(--radius); box-shadow: 0 16px 40px rgba(6, 20, 46, .42); padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.cmp-tray[hidden] { display: none; }
+.cmp-tray-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.cmp-tray-lbl { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); white-space: nowrap; }
+.cmp-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.14); color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 700; }
+.cmp-pill button { border: 0; background: none; color: var(--on-navy-muted); font-weight: 900; cursor: pointer; padding: 0 2px; line-height: 1; }
+.cmp-pill button:hover { color: #fff; }
+.cmp-tray-r { display: flex; align-items: center; gap: 10px; flex: none; }
+.cmp-clr { border: 0; background: none; color: var(--on-navy-muted); font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px 8px; text-decoration: underline; }
+.cmp-clr:hover { color: #fff; }
+.cmp-go { min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--radius-sm); background: var(--gold); color: var(--navy); font-size: 14px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+.cmp-go:hover:not([disabled]) { background: #fff; }
+.cmp-go[disabled] { opacity: .55; cursor: default; }
+#cmpDlg { width: min(1100px, calc(100vw - 24px)); max-height: calc(100vh - 36px); border-radius: var(--radius); }
+.cmp-diff-lbl { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; background: var(--navy-deep); padding: 6px 12px; border-radius: var(--radius-sm); cursor: pointer; }
+.cmp-diff-lbl input { width: 17px; height: 17px; accent-color: var(--gold); }
+.cmp-scroll { overflow: auto; max-height: calc(100vh - 150px); padding: 16px 18px 20px; }
+.cmp-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cmp-tbl th, .cmp-tbl td { border-bottom: 1px solid var(--rule); padding: 10px 12px; text-align: left; vertical-align: top; }
+.cmp-tbl thead th { background: var(--surface); border-bottom: 2px solid var(--border); min-width: 195px; vertical-align: stretch; }
+.cmp-tbl thead th:first-child, .cmp-tbl tbody th { background: var(--raised); color: var(--navy); font-weight: 800; font-size: 13px; width: 165px; min-width: 140px; }
+.cmp-mh { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; height: 100%; }
+.cmp-mh-bot { display: grid; gap: 6px; }
+.cmp-mh-top { display: flex; align-items: center; gap: 10px; }
+.cmp-mh .ph { width: 56px; height: 56px; flex: none; }
+.cmp-mh a.ttl { font-size: 15px; font-weight: 800; color: var(--navy); text-decoration: none; line-height: 1.2; display: block; }
+.cmp-mh a.ttl:hover { text-decoration: underline; }
+.cmp-mh .buy { min-height: 36px; font-size: 13.5px; padding: 0 10px; }
+.cmp-rm { border: 0; background: none; color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; justify-self: start; }
+.cmp-rm:hover { color: var(--red); }
+.cmp-tbl td.win { background: rgba(227, 243, 234, .65); }
+.cmp-win-tag { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 800; color: var(--green-ink); }
 .list { display: grid; }
-/* One row layout above phone width: the list is at most ~944 px beside the 264 px filter rail, too narrow for
-   separate owner-rating and buy columns (they squeezed the model column to ~40 px). Owner rating sits under
-   the model (.fr-owner-m) and the buy buttons on a second line. The shared builder CSS is inlined here, so
-   new class names must not reuse its names (.rk is its 28 px rank circle; reusing it collapsed the list
-   card under the footer on 2026-11-17). */
-.fh, .fr { display: grid; grid-template-columns: 44px 80px minmax(0, 1fr) 120px 150px; gap: 16px; align-items: center; padding: 14px 18px; }
+/* Full-width ranking table with prominent product photos spanning beside info + action row on desktop. */
+.fh, .fr { display: grid; grid-template-columns: 44px 140px minmax(0, 1fr) 150px 160px; gap: 12px 20px; align-items: center; padding: 16px 20px; }
 .fh .c-owner, .fr-owner, .fh .c-acts { display: none; }
 .fh { padding-block: 10px; border-bottom: 1.5px solid var(--rule); font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; position: sticky; top: 0; background: var(--surface); z-index: 1; border-radius: var(--radius) var(--radius) 0 0; }
 .fh button { border: 0; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; padding: 0; text-align: left; min-height: 32px; }
@@ -487,8 +624,8 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
 .fr { border-top: 1px solid var(--rule); }
 .fr:first-of-type { border-top: 0; }
 .fr.hit { background: #FFF8E1; }
-.fr-rank { font-size: 22px; font-weight: 900; font-stretch: 78%; color: var(--navy); font-variant-numeric: tabular-nums; }
-.fr .ph { width: 80px; height: 80px; }
+.fr-rank { font-size: 22px; font-weight: 900; font-stretch: 78%; color: var(--navy); font-variant-numeric: tabular-nums; grid-row: 1 / 3; align-self: center; }
+.fr .ph { width: 136px; height: 156px; padding: 8px; background: var(--surface); border: 1px solid var(--rule); grid-row: 1 / 3; align-self: center; }
 .fr-main { display: grid; gap: 4px; min-width: 0; justify-items: start; }
 .fr-score { display: grid; gap: 6px; }
 .fr-price { display: grid; justify-items: end; gap: 2px; font-variant-numeric: tabular-nums; text-align: right; }
@@ -549,10 +686,14 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
 .det-offers .o .buy { min-height: 40px; }
 /* Ben, 2026-11-27: every model has its own page (build_finder_pages.py) for search engines; titles, Details
    and the footer link to them. */
-.fr-main a.ttl { color: var(--text); text-decoration: none; }
+.fr-main a.ttl { color: var(--navy); text-decoration: none; font-size: 17px; font-weight: 700; line-height: 1.25; }
 .fr-main a.ttl:hover { color: var(--blue-hover); text-decoration: underline; }
 .det-page { justify-self: start; font-weight: 800; }
 .foot-cats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+@media (max-width: 960px) {
+  .picks-grid { grid-template-columns: minmax(0, 1fr); }
+  .fbar-grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 720px) {
   .hero.slim .in { grid-template-columns: minmax(0, 1fr); }
   .hero.slim .hero-art { display: none; }
@@ -568,17 +709,18 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   .deals-cta small { font-size: 13px; }
   .pkg-go { margin-left: auto; }
   .fh { display: none; }
-  .fr { grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-areas: "ph main main" "ph score price" "acts acts acts"; gap: 8px 12px; padding: 14px; }
+  .fr { grid-template-columns: 92px minmax(0, 1fr) auto; grid-template-areas: "ph main main" "ph score price" "acts acts acts"; gap: 10px 14px; padding: 14px; }
   .fr-rank { display: none; }
-  .fr .ph { grid-area: ph; width: 64px; height: 64px; align-self: start; }
+  .fr .ph { grid-area: ph; grid-row: auto; width: 92px; height: 104px; padding: 6px; align-self: start; }
   .fr-main { grid-area: main; }
   .fr-score { grid-area: score; }
   .fr-price { grid-area: price; }
   .fr-price b { font-size: 22px; }
   .fr-acts { grid-area: acts; grid-column: auto; grid-template-columns: 1fr; }
-  .fr-acts .det-open { width: 100%; }
-  .tools select { flex: 1 1 100%; }
-  .tools .count { margin-left: 0; }
+  .fr-btns { justify-self: stretch; width: 100%; }
+  .fr-btns .det-open { flex: 1 1 auto; }
+  .fbar-row select, .more-f-btn { flex: 1 1 140px; }
+  .cmp-tray { bottom: 10px; padding: 10px 12px; }
 }
 </style>
 </head>
@@ -589,7 +731,7 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   <div class="in">
     <div class="mark"><b>Ben&#x27;s Appliances</b><i aria-hidden="true"></i><span>Appliance Rankings</span></div>
     <nav aria-label="Site">
-      <a href="#how">How we score</a>
+      <a href="how-we-score/">How we score</a>
       
       <a class="pkg-nav" href="https://packages.bens-appliances.com/" data-xsite="header">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 6.5 H16" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="9" width="8" height="4.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -619,7 +761,7 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
           <rect x="74" y="4" width="28" height="34" rx="3"/><path d="M74 11 H102 M82 16 H94" fill="none"/>
           <rect x="108" y="12" width="30" height="20" rx="3"/><rect x="112" y="16" width="17" height="12" rx="1.5"/><path d="M133.5 16 V28" fill="none"/>
         </svg>
-        <span><b>Kitchen Package Builder</b><small>One brand. Four appliances. Your budget.</small></span>
+        <span><b>Kitchen Packages</b><small>Pick a budget, we’ll show you the best.</small></span>
         <span class="pkg-go" aria-hidden="true">→</span>
       </a>
       
@@ -629,37 +771,43 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
 
 <div class="wrap">
   <nav class="tabs" id="tabs" aria-label="Appliance type"></nav>
-  <div class="layout">
-    <aside class="rail card" aria-label="Filters">
-      <details id="filtersBox" open>
-        <summary>Filters</summary>
-        <h2 class="rail-h">Filters</h2>
-        <div id="filters"></div>
-      </details>
-    </aside>
-    <main id="results" aria-live="polite">
-      <div class="tools">
-        <input type="search" id="q" placeholder="Search brand or model #" aria-label="Search brand or model number">
-        <select id="sort" aria-label="Sort">
-          <option value="score">Best score</option>
-          <option value="price">Lowest price</option>
-          <option value="rating">Highest owner rating</option>
-          <option value="reviews">Most reviews</option>
-        </select>
+  <section class="picks" id="topPicks" aria-label="Top picks" hidden></section>
+  <section class="fbar card" id="filters" aria-label="Filters">
+    <div class="fbar-row">
+      <input type="search" id="q" placeholder="Search brand or model #" aria-label="Search brand or model number">
+      <div class="fbar-styles" id="fStyles" aria-label="Type"></div>
+      <select id="f-price" aria-label="Price"></select>
+      <select id="f-fin" aria-label="Finish"></select>
+      <select id="sort" aria-label="Sort">
+        <option value="score">Sort: Best score</option>
+        <option value="price">Sort: Lowest price</option>
+        <option value="value">Sort: Best value</option>
+        <option value="rating">Sort: Highest owner rating</option>
+        <option value="reviews">Sort: Most reviews</option>
+      </select>
+      <button type="button" class="more-f-btn" id="moreFiltersBtn" aria-expanded="false" aria-controls="moreFiltersPanel">More filters <span class="f-cnt" id="moreFiltersCnt" hidden>0</span> ▾</button>
+    </div>
+    <div class="fbar-panel" id="moreFiltersPanel" hidden></div>
+  </section>
+  <main id="results" aria-live="polite">
+    <div class="tools">
+      <div class="af-chips" id="activeFilters"></div>
+      <div class="tools-r">
         <span class="count" id="count"></span>
+        <button type="button" class="cmp-quick" id="cmpTop3Btn" hidden>Compare top 3</button>
       </div>
-      <section class="card" aria-label="Rankings">
-        <div class="fh" id="fh">
-          <span>#</span><span></span><span>Model</span>
-          <button type="button" data-sort="score">Score</button>
-          <button type="button" class="c-owner" data-sort="rating">Owner rating</button>
-          <button type="button" data-sort="price">Price</button>
-          <span class="c-acts">Where to buy</span>
-        </div>
-        <div class="list" id="list"></div>
-      </section>
-    </main>
-  </div>
+    </div>
+    <section class="card" aria-label="Rankings">
+      <div class="fh" id="fh">
+        <span>#</span><span></span><span>Model</span>
+        <button type="button" data-sort="score">Score</button>
+        <button type="button" class="c-owner" data-sort="rating">Owner rating</button>
+        <button type="button" data-sort="price">Price</button>
+        <span class="c-acts">Where to buy</span>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
 </div>
 
 <footer class="foot">
@@ -667,15 +815,15 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
     <section id="how">
       <h3>How we score</h3>
       <ul>
-        <li>One score per model, 0 to 100: owner ratings pooled across major retailers, repair-tech reliability rankings and other research we track.</li>
-        <li>Every model: 100+ owner reviews. One row per model.</li>
-        <li>Ranked by score, then lowest price.</li>
-        <li>Prices from Lowe’s, Best Buy and AJ Madison. Instant savings included. Mail-in rebates shown, not included.</li>
+        <li>One 0–100 score per model combining owner reviews, repair-tech reliability ratings, and other research we track.</li>
+        <li>Every model has 100+ owner reviews, ranked by score then lowest store price.</li>
+        <li><a href="how-we-score/">Read our full scoring methodology →</a></li>
       </ul>
     </section>
     <section>
       <h3>About the prices</h3>
-      <ul id="notes"></ul>
+      <p class="foot-p">Synced weekly from Lowe’s, Best Buy and AJ Madison. Instant savings included; mail-in rebates shown separately.</p>
+      <details class="foot-det"><summary>Store stock, ZIP &amp; affiliate notes</summary><ul id="notes"></ul></details>
     </section>
     <nav class="foot-cats" aria-label="Rankings"><a href="washers/">Best Washers</a><a href="dryers/">Best Dryers</a><a href="refrigerators/">Best Refrigerators</a><a href="ranges/">Best Ranges</a><a href="cooktops/">Best Cooktops</a><a href="wall-ovens/">Best Wall Ovens</a><a href="dishwashers/">Best Dishwashers</a><a href="microwaves/">Best Microwaves</a></nav>
     <div class="legal">
@@ -684,6 +832,30 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
     </div>
   </div>
 </footer>
+
+<div class="cmp-tray" id="cmpTray" role="region" aria-label="Compare selected models" hidden>
+  <div class="cmp-tray-l">
+    <span class="cmp-tray-lbl">Compare (<span id="cmpCnt">0</span>/4)</span>
+    <div class="cmp-tray-l" id="cmpPills"></div>
+  </div>
+  <div class="cmp-tray-r">
+    <button type="button" class="cmp-clr" id="cmpClear">Clear</button>
+    <button type="button" class="cmp-go" id="cmpOpen" disabled>Pick 1 more to compare</button>
+  </div>
+</div>
+
+<dialog id="cmpDlg" aria-labelledby="cmpTitle">
+  <div class="dlg-head">
+    <div class="dlg-title">
+      <div><h3 id="cmpTitle">Side-by-Side Comparison</h3><p id="cmpSub">Best figure in each row is highlighted in green.</p></div>
+      <button class="x" type="button" id="cmpClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="dlg-ctrls">
+      <label class="cmp-diff-lbl"><input type="checkbox" id="cmpDiffOnly"> Show differences only</label>
+    </div>
+  </div>
+  <div class="cmp-scroll" id="cmpBody"></div>
+</dialog>
 
 <dialog id="detDlg" aria-labelledby="detTitle">
   <div class="dlg-head">
@@ -695,7 +867,7 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   <div id="detBody"></div>
 </dialog>
 
-<script type="application/json" id="finder-index">{"built":"2026-12-16T19:46:38+00:00","rules":{"min_reviews":100,"min_fridge_cuft":14,"limited_below":250},"categories":[{"cat":"washer","label":"Washers","count":131,"brands":12,"photos":116,"stores":{"lowes":87,"bestbuy":116,"ajmadison":81}},{"cat":"dryer","label":"Dryers","count":167,"brands":15,"photos":162,"stores":{"lowes":92,"bestbuy":144,"ajmadison":129}},{"cat":"refrigerator","label":"Refrigerators","count":310,"brands":24,"photos":265,"stores":{"lowes":131,"bestbuy":213,"ajmadison":187}},{"cat":"range","label":"Ranges","count":349,"brands":30,"photos":293,"stores":{"lowes":206,"bestbuy":201,"ajmadison":203}},{"cat":"cooktop","label":"Cooktops","count":66,"brands":12,"photos":65,"stores":{"lowes":33,"bestbuy":64,"ajmadison":43}},{"cat":"wall_oven","label":"Wall Ovens","count":96,"brands":12,"photos":90,"stores":{"lowes":28,"bestbuy":91,"ajmadison":49}},{"cat":"dishwasher","label":"Dishwashers","count":116,"brands":17,"photos":112,"stores":{"lowes":84,"bestbuy":92,"ajmadison":96}},{"cat":"microwave","label":"Microwaves","count":139,"brands":29,"photos":126,"stores":{"lowes":92,"bestbuy":102,"ajmadison":98}}],"stores":{"lowes":{"name":"Lowe’s"},"bestbuy":{"name":"Best Buy"},"ajmadison":{"name":"AJ Madison"}}}</script>
+<script type="application/json" id="finder-index">{"built":"2026-12-20T03:04:50+00:00","rules":{"min_reviews":100,"min_fridge_cuft":14,"limited_below":250},"categories":[{"cat":"washer","label":"Washers","count":131,"brands":12,"photos":116,"stores":{"lowes":87,"bestbuy":112,"ajmadison":81}},{"cat":"dryer","label":"Dryers","count":170,"brands":15,"photos":165,"stores":{"lowes":92,"bestbuy":138,"ajmadison":138}},{"cat":"refrigerator","label":"Refrigerators","count":280,"brands":24,"photos":244,"stores":{"lowes":87,"bestbuy":212,"ajmadison":173}},{"cat":"range","label":"Ranges","count":334,"brands":28,"photos":293,"stores":{"lowes":167,"bestbuy":201,"ajmadison":207}},{"cat":"cooktop","label":"Cooktops","count":71,"brands":12,"photos":70,"stores":{"lowes":33,"bestbuy":65,"ajmadison":46}},{"cat":"wall_oven","label":"Wall Ovens","count":96,"brands":12,"photos":90,"stores":{"lowes":28,"bestbuy":91,"ajmadison":49}},{"cat":"dishwasher","label":"Dishwashers","count":110,"brands":16,"photos":107,"stores":{"lowes":61,"bestbuy":92,"ajmadison":97}},{"cat":"microwave","label":"Microwaves","count":134,"brands":27,"photos":124,"stores":{"lowes":71,"bestbuy":101,"ajmadison":90}}],"stores":{"lowes":{"name":"Lowe’s"},"bestbuy":{"name":"Best Buy"},"ajmadison":{"name":"AJ Madison"}}}</script>
 <script>
 (function () {
   'use strict';
@@ -708,6 +880,74 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   var day = function (iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-').map(Number); return MON[p[1] - 1] + ' ' + p[2]; };
   var cap1 = function (s) { return String(s || '').replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }); };
   var clamp = function (v) { return Math.max(0, Math.min(100, v)); };
+  function curTiers() {
+    if (state.data && state.data.tiers) return state.data.tiers;
+    if (state.data && state.data.items && state.data.items.length) {
+      var s = state.data.items.map(function (it) { return it.score; }).sort(function (a, b) { return a - b; }), n = s.length;
+      state.data.tiers = { p75: Number(s[Math.floor(3 * n / 4)].toFixed(1)), p50: Number(s[Math.floor(n / 2)].toFixed(1)), p25: Number(s[Math.floor(n / 4)].toFixed(1)) };
+      return state.data.tiers;
+    }
+    return { p75: 75, p50: 65, p25: 58 };
+  }
+  var scoreCls = function (v) {
+    var t = curTiers(), x = Number(Number(v).toFixed(1));
+    return x >= t.p75 ? 'sc-hi' : x >= t.p50 ? 'sc-mid' : x >= t.p25 ? 'sc-avg' : 'sc-low';
+  };
+  var scoreLbl = function (v) {
+    var t = curTiers(), x = Number(Number(v).toFixed(1));
+    return x >= t.p75 ? 'Excellent' : x >= t.p50 ? 'Very good' : x >= t.p25 ? 'Average' : 'Caution';
+  };
+  var partBarCls = function (v) { return v >= 80 ? 'sc-hi' : v >= 65 ? 'sc-mid' : v >= 50 ? 'sc-avg' : 'sc-low'; };
+  var SWATCH = {
+    'stainless': '#c3cad1', 'black stainless': '#45494e', 'white': '#ffffff', 'black': '#14171a', 'slate': '#6c7073',
+    'matte black': '#26282a', 'matte white': '#f1f0eb', 'white glass': '#f4f6f8', 'juniper': '#3e5a4f', 'black slate': '#33383c',
+    'platinum glass': '#cfd2d4', 'morning blue': '#8aa7c4', 'biscuit': '#efe5cf', 'bisque': '#efe2c9', 'black ore': '#3a3836',
+    'silver': '#b8c0c8', 'gray': '#7a828a', 'graphite': '#4b5158', 'graphite steel': '#4b5158', 'brushed black': '#2e3236',
+    'satin nickel': '#8a9198', 'navy': '#1f365c', 'blue': '#2c5282', 'red': '#9b2c2c', 'green': '#2f684e'
+  };
+  var TYPE_SING = {
+    'washer|top load': 'Top-Load Washer', 'washer|front load': 'Front-Load Washer', 'washer|laundry center': 'Laundry Center', 'washer|all-in-one washer/dryer': 'Washer-Dryer Combo',
+    'dryer|electric': 'Electric Dryer', 'dryer|gas': 'Gas Dryer',
+    'refrigerator|french door': 'French Door Refrigerator', 'refrigerator|top freezer': 'Top-Freezer Refrigerator', 'refrigerator|bottom freezer': 'Bottom-Freezer Refrigerator', 'refrigerator|side-by-side': 'Side-by-Side Refrigerator',
+    'range|electric smoothtop': 'Electric Range', 'range|electric coil': 'Electric Coil Range', 'range|gas': 'Gas Range', 'range|dual fuel': 'Dual-Fuel Range', 'range|induction': 'Induction Range',
+    'cooktop|gas': 'Gas Cooktop', 'cooktop|electric smoothtop': 'Electric Cooktop', 'cooktop|induction': 'Induction Cooktop',
+    'wall_oven|single electric': 'Single Wall Oven', 'wall_oven|double electric': 'Double Wall Oven', 'wall_oven|microwave combination': 'Wall Oven Microwave Combo',
+    'dishwasher|Built-In': 'Built-In Dishwasher', 'dishwasher|Drawer - Double': 'Double Drawer Dishwasher', 'dishwasher|Drawer - Single': 'Single Drawer Dishwasher',
+    'microwave|over-the-range': 'Over-the-Range Microwave', 'microwave|countertop': 'Countertop Microwave', 'microwave|built-in': 'Built-In Microwave', 'microwave|drawer': 'Microwave Drawer'
+  };
+  function typeSingular(it) {
+    return TYPE_SING[it.cat + '|' + it.style] || (cap1(it.style) + ' ' + (state.data ? state.data.label.replace(/s$/, '') : ''));
+  }
+  function modelLabel(it) {
+    return it.models && it.models.length <= 2 ? it.models.join(' / ') : it.family;
+  }
+  function subLine(it) {
+    var p = [typeSingular(it)], c = it.cat;
+    if (c === 'washer' || c === 'dryer') { if (it.cuft) p.push(it.cuft + ' cu ft'); if (it.width) p.push(it.width + '" W'); }
+    else if (c === 'refrigerator') { if (it.cuft) p.push(it.cuft + ' cu ft'); if (it.counter_depth === true) p.push('Counter-depth'); else if (it.counter_depth === false) p.push('Standard depth'); if (it.width) p.push(it.width + '" W'); }
+    else if (c === 'range') { if (it.install) p.push(it.install); if (it.width) p.push(it.width + '" W'); }
+    else if (c === 'cooktop') { if (it.width) p.push(it.width + '" W'); if (it.burners) p.push(it.burners + (it.fuel === 'gas' ? ' burners' : ' elements')); }
+    else if (c === 'wall_oven') { if (it.width) p.push(it.width + '" W'); if (it.oven_cuft) p.push(it.oven_cuft + ' cu ft'); }
+    else if (c === 'dishwasher') { if (it.dba) p.push(it.dba + ' dBA'); }
+    else if (c === 'microwave') { if (it.oven_cuft) p.push(it.oven_cuft + ' cu ft'); if (it.cfm) p.push(it.cfm + ' CFM'); }
+    return p.filter(Boolean).join(' · ');
+  }
+  function cleanSpecs(secs) {
+    if (!secs || !secs.length) return [];
+    var seen = {}, out = [];
+    secs.forEach(function (sec) {
+      var rows = [];
+      (sec[1] || []).forEach(function (r) {
+        var k = String(r[0] || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        var v = String(r[1] || '').trim();
+        if (!k || !v || seen[k]) return;
+        seen[k] = 1;
+        rows.push(r);
+      });
+      if (rows.length) out.push([sec[0], rows]);
+    });
+    return out;
+  }
   var STAR = '<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z" fill="#F0A400"/></svg>';
   var STORES = {};
   Object.keys(INDEX.stores || {}).forEach(function (s) { STORES[s] = INDEX.stores[s].name; });
@@ -753,22 +993,22 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   };
   var PRICES = [[0, 'Any price'], [500, 'Under $500'], [750, 'Under $750'], [1000, 'Under $1,000'], [1500, 'Under $1,500'], [2000, 'Under $2,000'], [3000, 'Under $3,000'], [5000, 'Under $5,000']];
 
-  var state = { cat: null, data: null, sort: 'score', q: '', shown: PAGE, f: null };
+  var state = { cat: null, data: null, sort: 'score', q: '', shown: PAGE, f: null, rowFin: {}, cmp: [], lastItems: [] };
   var cache = {};
   function freshFilters() { return { styles: new Set(), finishes: new Set(), noBrands: new Set(), noStores: new Set(), maxPrice: 0, more: {} }; }
 
+  // Distinct feature pills (excluding Type / cu ft / width / depth / dBA already shown cleanly in subLine).
   function specBits(it) {
     var b = [], c = it.cat;
-    var styleLabel = cap1(it.style);
-    if (c === 'washer') { b.push(styleLabel); if (it.cuft) b.push(it.cuft + ' cu ft'); if (it.stackable) b.push('Stackable'); if (it.steam) b.push('Steam'); if (it.wifi) b.push('Wi-Fi'); }
-    else if (c === 'dryer') { b.push(styleLabel); if (it.cuft) b.push(it.cuft + ' cu ft'); if (it.steam) b.push('Steam'); if (it.sensor) b.push('Moisture sensor'); if (it.stackable) b.push('Stackable'); }
-    else if (c === 'refrigerator') { b.push(styleLabel); if (it.cuft) b.push(it.cuft + ' cu ft'); if (it.counter_depth === true) b.push('Counter-depth'); if (it.width) b.push(it.width + ' in wide'); if (it.dispenser) b.push(it.dispenser === 'Both' ? 'Ice and water' : it.dispenser); }
-    else if (c === 'range') { b.push(styleLabel); if (it.install) b.push(it.install); if (it.width && it.width !== 30) b.push(it.width + ' in'); if (it.double_oven) b.push('Double oven'); if (it.convection) b.push('Convection'); if (it.air_fry) b.push('Air fry'); }
-    else if (c === 'cooktop') { b.push(styleLabel); if (it.width) b.push(it.width + ' in'); if (it.burners) b.push(it.burners + (it.fuel === 'gas' ? ' burners' : ' elements')); if (it.btu) b.push(Number(it.btu).toLocaleString('en-US') + ' BTU'); }
-    else if (c === 'wall_oven') { b.push(styleLabel); if (it.width) b.push(it.width + ' in'); if (it.oven_cuft) b.push(it.oven_cuft + ' cu ft'); if (it.convection) b.push('Convection'); if (it.air_fry) b.push('Air fry'); }
-    else if (c === 'dishwasher') { b.push(it.style === 'Built-In' ? 'Built-in' : it.style); if (it.dba) b.push(it.dba + ' dBA'); if (it.third_rack) b.push('Third rack'); }
-    else if (c === 'microwave') { b.push(styleLabel); if (it.oven_cuft) b.push(it.oven_cuft + ' cu ft'); if (it.cfm) b.push(it.cfm + ' CFM'); if (it.watts) b.push(it.watts + ' W'); }
-    return b;
+    if (c === 'washer') { if (it.agitator) b.push(cap1(it.agitator)); if (it.stackable) b.push('Stackable'); if (it.steam) b.push('Steam'); if (it.wifi) b.push('Wi-Fi'); }
+    else if (c === 'dryer') { if (it.steam) b.push('Steam'); if (it.sensor) b.push('Moisture sensor'); if (it.stackable) b.push('Stackable'); if (it.wifi) b.push('Wi-Fi'); }
+    else if (c === 'refrigerator') { if (it.dispenser) b.push(it.dispenser === 'Both' ? 'Ice & water' : it.dispenser); }
+    else if (c === 'range') { if (it.double_oven) b.push('Double oven'); if (it.convection) b.push('Convection'); if (it.air_fry) b.push('Air fry'); }
+    else if (c === 'cooktop') { if (it.btu) b.push(Number(it.btu).toLocaleString('en-US') + ' BTU'); if (it.grates) b.push('Continuous grates'); if (it.bridge) b.push('Bridge element'); }
+    else if (c === 'wall_oven') { if (it.convection) b.push('Convection'); if (it.air_fry) b.push('Air fry'); if (it.steam) b.push('Steam'); }
+    else if (c === 'dishwasher') { if (it.third_rack) b.push('Third rack'); }
+    else if (c === 'microwave') { if (it.watts) b.push(it.watts + ' W'); }
+    return b.slice(0, 4);
   }
 
   // Ben, 2026-11-24: which store comes first (the green button) and the order of the rest. Lowe's, then
@@ -794,13 +1034,15 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   var lowest = function (offers) { return Math.min.apply(null, offers.map(function (o) { return o.price; })); };
 
   // A row is one model family; offers are per store and finish. Shown: each allowed store's lowest
-  // price in the finishes the shopper allows, in orderOffers' order.
-  function offersFor(it) {
-    var f = state.f, best = {};
+  // price in the finishes the shopper allows (or the row's clicked finish swatch), in orderOffers' order.
+  function offersFor(it, ignoreRowFin) {
+    var f = state.f, rf = !ignoreRowFin && state.rowFin[it.id], best = {};
+    var okFin = function (fin) { return (!f.finishes.size || f.finishes.has(fin)) && (!rf || fin === rf); };
     it.offers.forEach(function (o) {
-      if (f.noStores.has(o.s) || (f.finishes.size && !f.finishes.has(o.finish))) return;
+      if (f.noStores.has(o.s) || !okFin(o.finish)) return;
       if (!best[o.s] || o.price < best[o.s].price) best[o.s] = o;
     });
+    if (!Object.keys(best).length && rf) return offersFor(it, true);
     return orderOffers(it, Object.keys(best).map(function (s) { return best[s]; }), f.maxPrice);
   }
 
@@ -836,6 +1078,7 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
     var shown = function (it) { return offersFor(it)[0].price; }, best = function (it) { return lowest(offersFor(it)); };
     out.sort(function (a, b) {
       if (key === 'price') return shown(a) - shown(b) || b.score - a.score;
+      if (key === 'value') return (b.score / Math.sqrt(Math.max(100, shown(b)))) - (a.score / Math.sqrt(Math.max(100, shown(a)))) || b.score - a.score;
       if (key === 'rating') return (b.rating || 0) - (a.rating || 0) || b.score - a.score;
       if (key === 'reviews') return (b.reviews || 0) - (a.reviews || 0) || b.score - a.score;
       return b.score - a.score || best(a) - best(b);
@@ -857,9 +1100,40 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   }
   // The photo of the model being priced (its own colour) when that model has one, else the row's.
   function photo(it, model) {
-    var src = (it.imgs && it.imgs[model]) || it.image;
-    return src ? '<button class="ph" type="button" data-detail="' + esc(it.id) + '" aria-label="Photos and details: ' + esc(it.brand + ' ' + it.model) + '"><img src="' + esc(src) + '" alt="' + esc(it.brand + ' ' + (model || it.model)) + '" loading="lazy"></button>'
+    var m = model || it.model, src = (it.imgs && it.imgs[m]) || it.image;
+    return src ? '<button class="ph" type="button" data-detail="' + esc(it.id) + '" aria-label="Photos and details: ' + esc(it.brand + ' ' + m) + '"><img src="' + esc(src) + '" alt="' + esc(it.brand + ' ' + m) + '" loading="lazy"></button>'
       : '<div class="ph noimg">' + esc(cap1(state.data.label.replace(/s$/, ''))) + '</div>';
+  }
+  function swatchRowHTML(it, curFin) {
+    var f = state.f;
+    var avail = it.finishes.filter(function (fin) {
+      return (!f.finishes.size || f.finishes.has(fin)) && it.offers.some(function (o) { return !f.noStores.has(o.s) && o.finish === fin; });
+    });
+    if (avail.length < 2) return '';
+    return '<span class="sw-row" role="group" aria-label="Finishes">' + avail.map(function (fin) {
+      var bg = SWATCH[String(fin).toLowerCase()] || '#cbd5e1';
+      return '<button type="button" class="sw-btn" data-row-id="' + esc(it.id) + '" data-row-fin="' + esc(fin) + '" aria-pressed="' + (fin === curFin) + '" title="' + esc(cap1(fin)) + '" aria-label="' + esc(cap1(fin)) + '" style="background:' + bg + '"></button>';
+    }).join('') + '</span>';
+  }
+  function rcRowHTML(it) {
+    var rc = it.rc; if (!rc) return '';
+    var tags = (rc.likes || []).slice(0, 2).map(function (t) { return '<span class="rc-t pro">✓ ' + esc(t) + '</span>'; })
+      .concat((rc.dislikes || []).slice(0, 1).map(function (t) { return '<span class="rc-t con">! ' + esc(t) + '</span>'; }));
+    var cue = rc.badge === 'above' ? '<span class="rc-up">Above avg</span> · ' : rc.badge === 'below' ? '<span class="rc-dn">Below avg</span> · ' : '';
+    var line = cue + '<b>' + rc.sat + '% satisfied</b>' +
+      (rc.y1 != null ? ' · 1st-yr issues <b>' + rc.y1.toFixed(1) + '%</b>' + (rc.avg_y1 != null ? ' (avg ' + rc.avg_y1.toFixed(1) + '%)' : '') : '');
+    return (tags.length ? '<div class="rc-tags">' + tags.join('') + '</div>' : '') + '<div class="rc-line">' + line + '</div>';
+  }
+  function rcDetailHTML(it) {
+    var rc = it.rc; if (!rc) return '';
+    var tags = (rc.likes || []).map(function (t) { return '<span class="rc-t pro">✓ ' + esc(t) + '</span>'; })
+      .concat((rc.dislikes || []).map(function (t) { return '<span class="rc-t con">! ' + esc(t) + '</span>'; }));
+    var badge = rc.badge === 'above' ? '<span class="rc-t pro">Above type avg</span>' : rc.badge === 'below' ? '<span class="rc-t con">Below type avg</span>' : '';
+    return '<div class="det-rc"><div class="det-rc-top"><b>What owners say · ' + rc.sat + '% satisfied</b>' + badge + '</div>' +
+      '<div class="det-rc-stats"><span>1st-yr problems: <b>' + rc.y1.toFixed(1) + '%</b>' + (rc.avg_y1 != null ? ' (avg ' + rc.avg_y1.toFixed(1) + '%)' : '') + '</span>' +
+      '<span>Lifetime issues: <b>' + rc.life.toFixed(1) + '%</b>' + (rc.avg_life != null ? ' (avg ' + rc.avg_life.toFixed(1) + '%)' : '') + '</span>' +
+      '<span>' + rc.n.toLocaleString('en-US') + ' unpromoted reviews</span></div>' +
+      (tags.length ? '<div class="rc-tags">' + tags.join('') + '</div>' : '') + '</div>';
   }
   function owner(it) {
     return '<div class="owner">' + (it.rating ? STAR + '<b>' + it.rating.toFixed(1) + '</b>' : '') + '<span>' + (it.reviews || 0).toLocaleString('en-US') + ' reviews' +
@@ -875,23 +1149,117 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   function ndNote(it) { return it.nd ? '<p class="nd-note">On sale since ' + ndMonth(it) + ' · early owner reviews</p>' : ''; }
 
   function rowHTML(it) {
-    var offers = offersFor(it), o = offers[0], sale = o.was && o.was > o.price;
-    return '<article class="fr' + (it.nd ? ' nd-row' : '') + '" id="row-' + esc(it.id) + '">' +
+    var offers = offersFor(it), o = offers[0], sale = o.was && o.was > o.price, sc = scoreCls(it.score);
+    var feats = specBits(it), inCmp = state.cmp.indexOf(it.id) >= 0;
+    return '<article class="fr' + (it.nd ? ' nd-row' : '') + (inCmp ? ' in-cmp' : '') + '" id="row-' + esc(it.id) + '">' +
       '<div class="fr-rank">#' + rankOf(it) + '</div>' + photo(it, o.model) +
-      '<div class="fr-main">' + ndBadge(it) + '<a class="ttl" href="' + esc(pagePath(it)) + '"><b>' + esc(it.brand) + '</b> ' + esc(it.name) + '</a>' +
-        '<div class="mdl">Model # ' + esc(o.model) + ' · ' + esc(cap1(o.finish)) +
-          (it.finishes.length > 1 ? ' · ' + it.finishes.length + ' finishes' : '') + '</div>' +
-        '<div class="specs">' + specBits(it).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<div class="fr-main">' + ndBadge(it) + '<a class="ttl" href="' + esc(pagePath(it)) + '"><b>' + esc(it.brand) + '</b> ' + esc(modelLabel(it)) + '</a>' +
+        '<div class="sub-line">' + esc(subLine(it)) + '</div>' +
+        '<div class="mdl">Model # ' + esc(o.model) + ' · ' + esc(cap1(o.finish)) + swatchRowHTML(it, o.finish) + '</div>' +
+        (feats.length ? '<div class="specs">' + feats.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+        rcRowHTML(it) +
         '<div class="fr-owner-m">' + owner(it) + '</div></div>' +
-      '<div class="fr-score"><span class="lbl">Score</span><div class="sbar"><span class="schip">' + it.score.toFixed(1) + '</span><span class="bar" aria-hidden="true"><i style="width:' + clamp(it.score) + '%"></i></span></div></div>' +
+      '<div class="fr-score"><span class="lbl">Score · <span class="sc-tier ' + sc + '">' + scoreLbl(it.score) + '</span></span><div class="sbar"><span class="schip ' + sc + '">' + it.score.toFixed(1) + '</span><span class="bar" aria-hidden="true"><i class="' + sc + '" style="width:' + clamp(it.score) + '%"></i></span></div></div>' +
       '<div class="fr-owner">' + owner(it) + '</div>' +
       '<div class="fr-price"><b>' + money(o.price) + '</b>' + (sale ? '<s>' + money(o.was) + '</s>' : '') + '<span class="at">at ' + esc(sname(o.s)) + '</span>' +
         (o.soon ? '<span class="soon-tag">More on the way</span>' : '') +
         (o.rebate ? '<span class="rebate-tag" title="' + esc(o.rebate_label || 'Mail-in rebate') + '">Mail-in rebate ' + money(o.rebate) + '</span>' : '') + '</div>' +
       '<div class="fr-acts">' + buy(it, o, 'buy', 'View at ' + esc(sname(o.s))) +
         '<div class="others">' + offers.slice(1).map(function (x) { return buy(it, x, '', esc(sname(x.s)) + ' ' + money(x.price)); }).join('') + '</div>' +
-        '<button class="det-open" type="button" data-detail="' + esc(it.id) + '" aria-label="Details and store prices: ' + esc(it.brand + ' ' + it.model) + '">Details &amp; Store Prices</button></div>' +
+        '<div class="fr-btns"><button class="cmp-btn" type="button" data-cmp="' + esc(it.id) + '" aria-pressed="' + inCmp + '">' + (inCmp ? '✓ Comparing' : '+ Compare') + '</button>' +
+        '<button class="det-open" type="button" data-detail="' + esc(it.id) + '" aria-label="Details and store prices: ' + esc(it.brand + ' ' + o.model) + '">Details &amp; Prices</button></div></div>' +
     '</article>';
+  }
+
+  /* ---------- Step 2: Top Picks strip ---------- */
+  function pickTop3(pool) {
+    if (pool.length < 6) return [];
+    var priceOf = function (it) { return offersFor(it)[0].price; };
+    var inStock = pool.filter(function (it) { return !offersFor(it)[0].soon; });
+    var base = inStock.length >= 6 ? inStock : pool;
+    var byScore = base.slice().sort(function (a, b) { return b.score - a.score || priceOf(a) - priceOf(b); });
+    var p1 = byScore[0];
+    var p1Price = priceOf(p1);
+
+    // Best Value: highest-scoring model priced meaningfully lower than Best Overall (keeps value score >= budget score)
+    var prices = base.map(priceOf).sort(function (a, b) { return a - b; });
+    var medPrice = prices[Math.floor(prices.length * 0.55)];
+    var valCeil = Math.min(p1Price * 0.85, Math.max(medPrice, p1Price * 0.72));
+    var valPool = byScore.filter(function (it) { return it.id !== p1.id && priceOf(it) <= valCeil && it.score >= Math.max(70, p1.score - 6); });
+    if (!valPool.length) valPool = byScore.filter(function (it) { return it.id !== p1.id && priceOf(it) < p1Price; });
+    if (!valPool.length) valPool = byScore.filter(function (it) { return it.id !== p1.id; });
+    var valScore = function (it) { return it.score / Math.pow(Math.max(200, priceOf(it)), 0.18); };
+    var p2 = valPool.slice().sort(function (a, b) { return valScore(b) - valScore(a) || b.score - a.score; })[0];
+    var p2Price = p2 ? priceOf(p2) : p1Price;
+
+    // Best Budget: highest-scoring remaining model at a lower budget bracket (~30th percentile & cheaper than Best Value)
+    var q30 = prices[Math.floor(prices.length * 0.30)];
+    var caps = [400, 500, 600, 750, 900, 1000, 1200, 1500, 1800, 2000, 2500, 3000];
+    var cap = caps.filter(function (c) { return c >= q30 && c <= Math.max(q30, p2Price * 0.95); })[0] || caps.filter(function (c) { return c >= q30; })[0] || Math.ceil(q30 / 250) * 250;
+    var budPool = byScore.filter(function (it) { return it.id !== p1.id && (!p2 || it.id !== p2.id) && priceOf(it) <= cap && priceOf(it) < p2Price; });
+    if (!budPool.length) budPool = byScore.filter(function (it) { return it.id !== p1.id && (!p2 || it.id !== p2.id) && priceOf(it) <= cap; });
+    var p3 = budPool[0] || byScore.filter(function (it) { return it.id !== p1.id && (!p2 || it.id !== p2.id); }).sort(function (a, b) { return priceOf(a) - priceOf(b) || b.score - a.score; })[0];
+    var budLabel = budPool.length ? 'Best under ' + money(cap) : 'Best budget';
+
+    var picks = [{ it: p1, tag: 'Best overall', cls: 'p-over', cardCls: 'pick-1' }];
+    if (p2) picks.push({ it: p2, tag: 'Best value', cls: 'p-val', cardCls: '' });
+    if (p3) picks.push({ it: p3, tag: budLabel, cls: 'p-bud', cardCls: '' });
+    return picks;
+  }
+
+  function renderTopPicks(filtered) {
+    var box = $('#topPicks');
+    if (state.q || filtered.length < 6) { box.hidden = true; box.innerHTML = ''; return; }
+    var picks = pickTop3(filtered);
+    if (picks.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+    var scope = state.f.styles.size === 1 ? typeSingular({ cat: state.cat, style: Array.from(state.f.styles)[0] }) : state.data.label.replace(/s$/, '');
+    box.innerHTML = '<div class="picks-h"><h2>' + esc(scope) + ' top picks</h2><span>Shortlist from the ' + filtered.length + ' models shown</span></div>' +
+      '<div class="picks-grid">' + picks.map(function (p) {
+        var it = p.it, o = offersFor(it)[0], sc = scoreCls(it.score), inCmp = state.cmp.indexOf(it.id) >= 0;
+        var cue = it.rc ? rcRowHTML(it) : '<div class="rc-line">' + (it.rating ? '★ <b>' + it.rating.toFixed(1) + '</b> (' + (it.reviews || 0).toLocaleString('en-US') + ' reviews)' : '') +
+          (it.recommend ? ' · ' + Math.round(it.recommend) + '% recommend' : '') + (specBits(it).length ? ' · ' + esc(specBits(it).slice(0, 2).join(' · ')) : '') + '</div>';
+        return '<article class="pick-c ' + p.cardCls + '">' +
+          '<div class="pick-top"><span class="pick-tag ' + p.cls + '">' + esc(p.tag) + '</span>' +
+            '<span class="schip ' + sc + '">' + it.score.toFixed(1) + '</span></div>' +
+          '<div class="pick-mid">' + photo(it, o.model) +
+            '<div class="pick-info">' + ndBadge(it) +
+              '<a href="' + esc(pagePath(it)) + '">' + esc(it.brand + ' ' + modelLabel(it)) + '</a>' +
+              '<div class="sub-line">' + esc(subLine(it)) + '</div>' +
+              '<div class="pick-pr">' + money(o.price) + '<small>at ' + esc(sname(o.s)) + '</small></div></div></div>' +
+          cue +
+          '<div class="pick-acts"><button type="button" class="lnk-det" data-detail="' + esc(it.id) + '">Details &amp; prices →</button>' +
+            '<button type="button" class="cmp-btn" data-cmp="' + esc(it.id) + '" aria-pressed="' + inCmp + '">' + (inCmp ? '✓ Comparing' : '+ Compare') + '</button></div>' +
+        '</article>';
+      }).join('') + '</div>';
+    box.hidden = false;
+  }
+
+  /* ---------- Step 2: Active filter badges & More Filters counter ---------- */
+  function syncFilterBadges() {
+    var f = state.f, moreCnt = 0, chips = [];
+    if (f.noStores.size) moreCnt += f.noStores.size;
+    if (f.noBrands.size) moreCnt += f.noBrands.size;
+    var moreDefs = MORE[state.cat] || [];
+    moreDefs.forEach(function (d) {
+      var v = f.more[d.k];
+      if (v != null && v !== '' && v !== 0 && v !== false) {
+        moreCnt++;
+        var lbl = d.t === 'flag' ? d.label : d.label + ': ' + ((d.o.filter(function (o) { return String(o[0]) === String(v); })[0] || ['', v])[1]);
+        chips.push({ k: 'more:' + d.k, label: lbl });
+      }
+    });
+    f.styles.forEach(function (s) { chips.push({ k: 'style:' + s, label: cap1(s) }); });
+    f.finishes.forEach(function (s) { chips.push({ k: 'fin:' + s, label: cap1(s) }); });
+    if (f.maxPrice) chips.push({ k: 'price', label: 'Under ' + money(f.maxPrice) });
+    f.noStores.forEach(function (s) { chips.push({ k: 'nostore:' + s, label: 'No ' + sname(s) }); });
+    if (f.noBrands.size) chips.push({ k: 'nobrand', label: f.noBrands.size + ' brand' + (f.noBrands.size === 1 ? '' : 's') + ' hidden' });
+
+    var cntEl = $('#moreFiltersCnt');
+    cntEl.textContent = moreCnt;
+    cntEl.hidden = moreCnt === 0;
+    $('#activeFilters').innerHTML = chips.map(function (c) {
+      return '<button type="button" class="af-chip" data-clear="' + esc(c.k) + '">' + esc(c.label) + ' ✕</button>';
+    }).join('') + (chips.length > 1 ? '<button type="button" class="reset" data-clear="all" style="margin:0 0 0 4px;font-size:13px">Reset all</button>' : '');
   }
 
   // Ben, 2026-11-18: with a filter or search on, # is the model's place among the models shown (by score,
@@ -909,38 +1277,65 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
     var d = state.data, filtered = d.items.filter(passes);
     rankShown(filtered);
     var items = sorted(filtered);
+    state.lastItems = items;
+    syncFilterBadges();
+    renderTopPicks(filtered);
     $('#count').textContent = items.length + ' of ' + d.items.length + ' ' + d.label.toLowerCase();
+    var qBtn = $('#cmpTop3Btn');
+    qBtn.hidden = items.length < 2 || state.cmp.length > 0;
+    qBtn.textContent = 'Compare top ' + Math.min(3, items.length);
     document.querySelectorAll('#fh [data-sort]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sort === state.sort ? 'true' : 'false'); });
     $('#sort').value = state.sort;
     var shown = items.slice(0, state.shown);
     $('#list').innerHTML = items.length ? shown.map(rowHTML).join('') + (items.length > shown.length ?
       '<div class="more-row"><button type="button" id="moreBtn">Show ' + Math.min(PAGE, items.length - shown.length) + ' more</button></div>' : '')
       : '<div class="empty-f">No ' + esc(d.label.toLowerCase()) + ' match. Loosen a filter.</div>';
+    renderCompareTray();
   }
 
   function buildFilters() {
     var d = state.data, styles = Object.keys(d.styles || {}).sort(function (a, b) { return d.styles[b] - d.styles[a]; });
     var brands = {}, stores = {};
     d.items.forEach(function (it) { brands[it.brand] = 1; it.offers.forEach(function (o) { stores[o.s] = 1; }); });
-    var html = '';
-    if (styles.length > 1) html += '<div class="fgroup"><h3>Type</h3><div class="chips" data-f="styles">' + styles.map(function (s) {
-      return '<button class="chip" type="button" aria-pressed="false" data-val="' + esc(s) + '">' + esc(cap1(s)) + '</button>'; }).join('') + '</div></div>';
+
+    // Primary horizontal Type pills
+    var stBox = $('#fStyles');
+    if (styles.length > 1) {
+      stBox.hidden = false;
+      stBox.innerHTML = '<button class="chip" type="button" aria-pressed="true" data-val="">All</button>' +
+        styles.map(function (s) { return '<button class="chip" type="button" aria-pressed="false" data-val="' + esc(s) + '">' + esc(cap1(s)) + '</button>'; }).join('');
+    } else { stBox.hidden = true; stBox.innerHTML = ''; }
+
+    // Primary horizontal Price & Finish selects
+    $('#f-price').innerHTML = PRICES.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('');
     var fins = Object.keys(d.finishes || {}).filter(function (k) { return d.finishes[k] >= 3; }).sort(function (a, b) { return d.finishes[b] - d.finishes[a]; });
-    if (fins.length > 1) html += '<div class="fgroup"><h3>Finish</h3><div class="chips" data-f="finishes">' + fins.map(function (s) {
-      return '<button class="chip" type="button" aria-pressed="false" data-fin="' + esc(s) + '">' + esc(cap1(s)) + '</button>'; }).join('') + '</div></div>';
-    html += '<div class="fgroup"><h3>Price</h3><div class="frow"><select id="f-price" aria-label="Price">' + PRICES.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('') + '</select></div></div>';
+    var finSel = $('#f-fin');
+    if (fins.length > 1) {
+      finSel.hidden = false;
+      finSel.innerHTML = '<option value="">Any finish</option>' + fins.map(function (s) { return '<option value="' + esc(s) + '">' + esc(cap1(s)) + '</option>'; }).join('');
+    } else { finSel.hidden = true; finSel.innerHTML = ''; }
+
+    // Expandable More Filters panel (Features, Stores, Brands — zero nested scroll)
     var more = MORE[state.cat] || [];
-    if (more.length) html += '<div class="fgroup"><h3>Features</h3>' + more.map(function (m) {
+    var colFeat = more.length ? '<div class="fbar-col"><h3>Fit &amp; Features</h3>' + more.map(function (m) {
       if (m.t === 'flag') return '<label class="check"><input type="checkbox" data-more="' + m.k + '"> ' + esc(m.label) + '</label>';
       return '<div class="frow"><label for="m-' + m.k + '">' + esc(m.label) + '</label><select id="m-' + m.k + '" data-more="' + m.k + '" data-t="' + m.t + '">' +
         m.o.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
-    }).join('') + '</div>';
-    html += '<div class="fgroup"><h3>Stores</h3><div class="frow"><span class="flabel">Tap to leave a store out</span><div class="chips">' + Object.keys(STORES).filter(function (s) { return stores[s]; }).map(function (s) {
-      return '<button class="chip brand" type="button" aria-pressed="true" data-store="' + esc(s) + '">' + esc(sname(s)) + '</button>'; }).join('') + '</div></div></div>';
-    html += '<div class="fgroup"><h3>Brands</h3><div class="frow"><span class="flabel">Tap to leave a brand out</span><div class="chips">' + Object.keys(brands).sort().map(function (b) {
-      return '<button class="chip brand" type="button" aria-pressed="true" data-brand="' + esc(b) + '">' + esc(b) + '</button>'; }).join('') + '</div></div></div>';
-    html += '<button class="reset" type="button" id="resetFilters">Reset filters</button>';
-    $('#filters').innerHTML = html;
+    }).join('') + '</div>' : '';
+    var colStore = '<div class="fbar-col"><h3>Stores</h3><div class="frow"><span class="flabel">Tap to leave a store out</span><div class="chips">' +
+      Object.keys(STORES).filter(function (s) { return stores[s]; }).map(function (s) {
+        return '<button class="chip brand" type="button" aria-pressed="true" data-store="' + esc(s) + '">' + esc(sname(s)) + '</button>';
+      }).join('') + '</div></div></div>';
+    var colBrand = '<div class="fbar-col"><h3>Brands</h3><div class="frow"><span class="flabel">Tap to leave a brand out</span><div class="chips">' +
+      Object.keys(brands).sort().map(function (b) {
+        return '<button class="chip brand" type="button" aria-pressed="true" data-brand="' + esc(b) + '">' + esc(b) + '</button>';
+      }).join('') + '</div></div></div>';
+
+    $('#moreFiltersPanel').innerHTML = '<div class="fbar-grid">' + colFeat + colStore + colBrand + '</div>' +
+      '<div class="fbar-foot"><button class="reset" type="button" id="resetFilters">Reset all filters</button>' +
+      '<button type="button" class="more-f-btn" id="closeMoreFilters">Done</button></div>';
+    $('#moreFiltersPanel').hidden = true;
+    $('#moreFiltersBtn').setAttribute('aria-expanded', 'false');
   }
 
   function setStamp() {
@@ -972,12 +1367,13 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   }
 
   function load(cat, then) {
-    state.cat = cat; state.f = freshFilters(); state.shown = PAGE; state.q = ''; $('#q').value = '';
+    state.cat = cat; state.f = freshFilters(); state.rowFin = {}; state.cmp = []; state.shown = PAGE; state.q = ''; $('#q').value = '';
     setTabs();
+    renderCompareTray();
     var done = function (d) { state.data = d; buildFilters(); setStamp(); render(); if (then) then(); };
     if (cache[cat]) return done(cache[cat]);
     $('#list').innerHTML = '<div class="empty-f">Loading…</div>';
-    fetch(DATA_DIR + cat + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    fetch(DATA_DIR + cat + '.json?v=' + encodeURIComponent(INDEX.built || '')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) { d.items = age(d.items); cache[cat] = d; done(d); })
       .catch(function () { $('#list').innerHTML = '<div class="empty-f">Couldn’t load this list. Refresh to try again.</div>'; });
   }
@@ -998,15 +1394,22 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   function byId(id) { return (state.data.items.filter(function (it) { return it.id === id; }))[0]; }
   function openDetail(id) {
     var it = byId(id); if (!it) return;
-    $('#detTitle').textContent = it.brand + ' ' + it.model;
-    $('#detSub').textContent = state.data.label.replace(/s$/, '') + ' · ' + it.name;
+    var lead = offersFor(it)[0];
+    var m = (lead && lead.model) || it.model;
+    $('#detTitle').textContent = it.brand + ' ' + modelLabel(it);
+    $('#detSub').textContent = subLine(it) + (lead ? ' · ' + cap1(lead.finish) : '');
     $('#detBody').innerHTML = '<p class="det-state">Loading…</p>';
     if (det.showModal) det.showModal(); else det.setAttribute('open', '');
-    var key = mk(it.model);
-    var show = function (d) { detCache[key] = d; renderDetail(it, d); };
-    if (detCache[key]) return renderDetail(it, detCache[key]);
-    if (!it.det) return renderDetail(it, {});
-    fetch('/d/' + key + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(show).catch(function () { renderDetail(it, {}); });
+    var key = mk(m);
+    var show = function (d) { detCache[key] = d; renderDetail(it, d, lead); };
+    if (detCache[key]) return renderDetail(it, detCache[key], lead);
+    if (!it.det) return renderDetail(it, {}, lead);
+    fetch('/d/' + key + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(show)
+      .catch(function () {
+        var fkey = mk(it.model);
+        if (fkey === key) return renderDetail(it, {}, lead);
+        fetch('/d/' + fkey + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(show).catch(function () { renderDetail(it, {}, lead); });
+      });
   }
   // How the score was built (export_finder_data.score_parts): owner reviews and the repair-tech score, each
   // 0-100 with its weight; the rest of the weight is research we don't name or show.
@@ -1014,8 +1417,9 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   function partsHTML(it) {
     var p = it.parts; if (!p || p.owner == null) return '';
     var part = function (label, v, w, note) {
+      var sc = partBarCls(v);
       return '<div class="sc-part"><div class="sc-top"><span>' + label + '<span class="sc-w">' + w + '% of score</span></span><b>' + Math.round(v) + '<small>/100</small></b></div>' +
-        '<span class="bar" aria-hidden="true"><i style="width:' + clamp(v) + '%"></i></span>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</div>';
+        '<span class="bar" aria-hidden="true"><i class="' + sc + '" style="width:' + clamp(v) + '%"></i></span>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</div>';
     };
     return '<div class="sc-parts"><h4 class="det-h">How it’s scored</h4>' +
       part('Owner reviews', p.owner, p.owner_w) +
@@ -1023,35 +1427,43 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
         : '<p class="sc-note">No repair-tech rating for ' + esc(state.data.label.toLowerCase()) + '</p>') +
       (p.other_w > 0 ? '<p class="sc-note">Other research we track<span class="sc-w">' + p.other_w + '% of score</span></p>' : '') + '</div>';
   }
-  function renderDetail(it, d) {
-    var imgs = (d.img || []).length ? d.img : (it.image ? [it.image] : []);
+  function renderDetail(it, d, lead) {
+    var leadModel = (lead && lead.model) || it.model;
+    var leadImg = (it.imgs && it.imgs[leadModel]) || it.image;
+    var imgs = (d.img || []).length ? d.img.slice() : (leadImg ? [leadImg] : []);
+    if (leadImg && imgs[0] !== leadImg) imgs = [leadImg].concat(imgs.filter(function (u) { return u !== leadImg; }));
+    var sc = scoreCls(it.score);
     // Every store and finish, grouped by finish (the row's finish first), stores in orderOffers' order.
     var offers = [];
-    it.finishes.forEach(function (fin) { offers = offers.concat(orderOffers(it, it.offers.filter(function (o) { return o.finish === fin; }), 0)); });
+    var finOrder = lead ? [lead.finish].concat(it.finishes.filter(function (x) { return x !== lead.finish; })) : it.finishes;
+    finOrder.forEach(function (fin) { offers = offers.concat(orderOffers(it, it.offers.filter(function (o) { return o.finish === fin; }), 0)); });
+    var secs = cleanSpecs(d.spec);
     var h = '<div class="det-body">' +
-      '<div class="det-gal">' + (imgs.length ? '<div class="main"><img id="detMain" src="' + esc(imgs[0]) + '" alt="' + esc(it.brand + ' ' + it.model) + '"></div>' +
+      '<div class="det-gal">' + (imgs.length ? '<div class="main"><img id="detMain" src="' + esc(imgs[0]) + '" alt="' + esc(it.brand + ' ' + leadModel) + '"></div>' +
         (imgs.length > 1 ? '<div class="thumbs">' + imgs.map(function (u, i) {
           return '<button type="button" data-img="' + esc(u) + '" aria-pressed="' + (i === 0) + '" aria-label="Photo ' + (i + 1) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>';
         }).join('') + '</div>' : '') : '') + '</div>' +
-      '<div class="det-sum">' + (d.desc ? '<p class="desc">' + esc(d.desc) + '</p>' : '') +
-        '<div class="det-fig"><div class="scorefig"><div><b>' + it.score.toFixed(1) + '</b><span>/100</span></div><small>Score · ' + (state.rk && state.rk[it.id] && state.nShown < state.data.items.length
+      '<div class="det-sum">' +
+        '<div class="det-fig"><div class="scorefig"><div><span class="schip ' + sc + '" style="font-size:28px;padding:4px 12px">' + it.score.toFixed(1) + '</span><span>/100 · <span class="sc-tier ' + sc + '">' + scoreLbl(it.score) + '</span></span></div><small>Score · ' + (state.rk && state.rk[it.id] && state.nShown < state.data.items.length
           ? '#' + state.rk[it.id] + ' of ' + state.nShown + ' shown · #' + it.rank + ' of ' + state.data.items.length + ' overall'
           : '#' + it.rank + ' of ' + state.data.items.length) + '</small></div></div>' +
         (it.nd ? '<div>' + ndBadge(it, true) + ndNote(it) + '</div>' : '') +
-        owner(it) + partsHTML(it) +
+        owner(it) + rcDetailHTML(it) + partsHTML(it) +
         '<div class="det-offers">' + offers.map(function (o) {
           return '<div class="o"><span>' + esc(sname(o.s)) + ' · ' + esc(cap1(o.finish)) + ' · ' + esc(o.model) + (o.was && o.was > o.price ? ' <s>' + money(o.was) + '</s>' : '') + '<br><b>' + money(o.price) + '</b>' +
             (o.soon ? ' <span class="soon-tag">More on the way</span>' : '') +
             (o.rebate ? '<br><small>Mail-in rebate ' + money(o.rebate) + '</small>' : '') + '</span>' + buy(it, o, 'buy', 'View at ' + esc(sname(o.s))) + '</div>';
         }).join('') + '</div>' +
         ((d.size || []).length ? '<div><h4 class="det-h">Size</h4><div class="det-size">' + d.size.map(function (x) { return '<div><small>' + esc(x[0]) + '</small><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div></div>' : '') +
-        ((d.hl || []).length ? '<div><h4 class="det-h">Highlights</h4><ul class="det-hl">' + d.hl.map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + (x[1] ? '<br><span>' + esc(x[1]) + '</span>' : '') + '</li>'; }).join('') + '</ul></div>' : '') +
         ((d.docs || []).length ? '<div><h4 class="det-h">Documents</h4><div class="det-docs">' + d.docs.map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + (x[2] ? '<small>PDF, ' + esc(x[2]) + '</small>' : '') + '</a>'; }).join('') + '</div></div>' : '') +
-        '<a class="det-page" href="' + esc(pagePath(it)) + '">Full page: specs and compare →</a>' +
+        ((d.hl || []).length ? '<details class="det-acc" open><summary>Manufacturer highlights (' + d.hl.length + ')</summary><div class="det-acc-body">' + (d.desc ? '<p class="desc" style="margin-bottom:10px">' + esc(d.desc) + '</p>' : '') + '<ul class="det-hl">' + d.hl.map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + (x[1] ? '<br><span>' + esc(x[1]) + '</span>' : '') + '</li>'; }).join('') + '</ul></div></details>' : '') +
+        '<a class="det-page" href="' + esc(pagePath(it)) + '">Full page: owner reviews, specs &amp; compare →</a>' +
       '</div>' +
-      ((d.spec || []).length ? '<div class="det-specs">' + d.spec.map(function (sec) {
-        return '<section><h4>' + esc(sec[0]) + '</h4><dl>' + sec[1].map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl></section>';
-      }).join('') + '</div>' : '') +
+      ((secs.length || it.name) ? '<details class="det-acc det-specs-acc"><summary>Full manufacturer specs' + (secs.length ? ' (' + secs.length + ' sections)' : '') + '</summary><div class="det-acc-body">' +
+        (it.name ? '<p class="det-raw-title"><b>Store listing:</b> ' + esc(it.brand + ' ' + it.name) + '</p>' : '') +
+        (secs.length ? '<div class="det-specs">' + secs.map(function (sec) {
+          return '<section><h4>' + esc(sec[0]) + '</h4><dl>' + sec[1].map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl></section>';
+        }).join('') + '</div>' : '') + '</div></details>' : '') +
       '<p class="det-credit">Photos and specs: manufacturer, via Skulytics. Prices, ratings and scores: ours.</p></div>';
     $('#detBody').innerHTML = h;
   }
@@ -1063,30 +1475,223 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   $('#detClose').addEventListener('click', function () { det.close ? det.close() : det.removeAttribute('open'); });
   det.addEventListener('click', function (e) { if (e.target === det) det.close(); });
 
+  /* ---------- Step 2: Interactive Side-by-Side Compare ---------- */
+  var cmpDlg = $('#cmpDlg');
+  function toggleCompare(id) {
+    var idx = state.cmp.indexOf(id);
+    if (idx >= 0) state.cmp.splice(idx, 1);
+    else { if (state.cmp.length >= 4) state.cmp.shift(); state.cmp.push(id); }
+    document.querySelectorAll('[data-cmp]').forEach(function (b) {
+      var on = state.cmp.indexOf(b.dataset.cmp) >= 0;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '✓ Comparing' : '+ Compare';
+    });
+    document.querySelectorAll('.fr').forEach(function (el) {
+      var rid = el.id.replace(/^row-/, '');
+      el.classList.toggle('in-cmp', state.cmp.indexOf(rid) >= 0);
+    });
+    var qBtn = $('#cmpTop3Btn');
+    if (qBtn) qBtn.hidden = state.lastItems.length < 2 || state.cmp.length > 0;
+    renderCompareTray();
+  }
+  function renderCompareTray() {
+    var tray = $('#cmpTray');
+    if (!state.data || !state.cmp.length) { tray.hidden = true; return; }
+    var items = state.cmp.map(byId).filter(Boolean);
+    if (!items.length) { tray.hidden = true; return; }
+    $('#cmpCnt').textContent = items.length;
+    $('#cmpPills').innerHTML = items.map(function (it) {
+      return '<span class="cmp-pill">' + esc(it.brand + ' ' + modelLabel(it)) +
+        '<button type="button" data-cmp-rm="' + esc(it.id) + '" aria-label="Remove ' + esc(it.brand + ' ' + modelLabel(it)) + '">✕</button></span>';
+    }).join('');
+    var go = $('#cmpOpen');
+    go.disabled = items.length < 2;
+    go.textContent = items.length < 2 ? 'Pick 1 more to compare' : 'Compare (' + items.length + ') Side-by-Side →';
+    tray.hidden = false;
+  }
+  function openCompare() {
+    if (state.cmp.length < 2) return;
+    $('#cmpTitle').textContent = 'Compare ' + state.data.label;
+    renderCompareTable();
+    if (cmpDlg.showModal) cmpDlg.showModal(); else cmpDlg.setAttribute('open', '');
+  }
+  function renderCompareTable() {
+    var items = state.cmp.map(byId).filter(Boolean);
+    if (items.length < 2) { if (cmpDlg.close) cmpDlg.close(); else cmpDlg.removeAttribute('open'); return; }
+    var diffOnly = $('#cmpDiffOnly').checked;
+    var leadOf = function (it) { return offersFor(it)[0] || it.offers[0]; };
+    var prices = items.map(function (it) { return leadOf(it).price; });
+    var scores = items.map(function (it) { return it.score; });
+    var ratings = items.map(function (it) { return it.rating || 0; });
+    var maxScore = Math.max.apply(null, scores), minPrice = Math.min.apply(null, prices), maxRating = Math.max.apply(null, ratings);
+
+    var techs = items.map(function (it) { return it.parts && it.parts.tech != null ? Math.round(it.parts.tech) : null; });
+    var hasTech = techs.some(function (v) { return v != null; });
+    var maxTech = hasTech ? Math.max.apply(null, techs.filter(function (v) { return v != null; })) : null;
+
+    var hasRc = items.some(function (it) { return !!it.rc; });
+    var sats = items.map(function (it) { return it.rc ? it.rc.sat : null; });
+    var y1s = items.map(function (it) { return it.rc ? it.rc.y1 : null; });
+    var lifes = items.map(function (it) { return it.rc ? it.rc.life : null; });
+    var maxSat = hasRc ? Math.max.apply(null, sats.filter(function (v) { return v != null; })) : null;
+    var minY1 = hasRc ? Math.min.apply(null, y1s.filter(function (v) { return v != null; })) : null;
+    var minLife = hasRc ? Math.min.apply(null, lifes.filter(function (v) { return v != null; })) : null;
+
+    var caps = items.map(function (it) { return it.cuft || it.oven_cuft || null; });
+    var hasCap = caps.some(function (v) { return v != null; });
+    var maxCap = hasCap ? Math.max.apply(null, caps.filter(function (v) { return v != null; })) : null;
+
+    var dbas = items.map(function (it) { return it.dba || null; });
+    var hasDba = dbas.some(function (v) { return v != null; });
+    var minDba = hasDba ? Math.min.apply(null, dbas.filter(function (v) { return v != null; })) : null;
+
+    var yesNo = function (v) { return v === true ? 'Yes' : v === false ? 'No' : '—'; };
+    var dimsOf = function (it) {
+      if (it.width && it.height && it.depth) return it.width + '" W × ' + it.height + '" H × ' + it.depth + '" D';
+      return it.width ? it.width + '" W' : '—';
+    };
+    var storePricesHTML = function (it) {
+      var list = offersFor(it);
+      return list.map(function (o) { return esc(sname(o.s)) + ': <b>' + money(o.price) + '</b>'; }).join('<br>');
+    };
+
+    var rows = [
+      { label: 'Overall score', raw: scores,
+        fmt: function (it) { var sc = scoreCls(it.score); return '<span class="schip ' + sc + '">' + it.score.toFixed(1) + '</span> <span class="sc-tier ' + sc + '">' + scoreLbl(it.score) + '</span>'; },
+        win: function (it) { return it.score === maxScore; } },
+      { label: 'Best price', raw: prices,
+        fmt: function (it) { var o = leadOf(it); return '<b>' + money(o.price) + '</b> <span style="color:var(--muted)">at ' + esc(sname(o.s)) + '</span>'; },
+        win: function (it) { return leadOf(it).price === minPrice; } },
+      { label: 'Owner rating', raw: items.map(function (it) { return it.rating ? it.rating.toFixed(1) : '—'; }),
+        fmt: function (it) { return it.rating ? STAR + ' <b>' + it.rating.toFixed(1) + '</b> (' + (it.reviews || 0).toLocaleString('en-US') + ')' + (it.recommend ? '<br><small style="color:var(--muted)">' + Math.round(it.recommend) + '% recommend</small>' : '') : '—'; },
+        win: function (it) { return maxRating > 0 && it.rating === maxRating; } }
+    ];
+    if (hasTech) rows.push({
+      label: 'Repair tech score', raw: techs,
+      fmt: function (it) { return it.parts && it.parts.tech != null ? '<b>' + Math.round(it.parts.tech) + '</b>/100' : '—'; },
+      win: function (it) { return it.parts && it.parts.tech != null && Math.round(it.parts.tech) === maxTech; }
+    });
+    if (hasRc) {
+      rows.push({ label: 'Owner satisfaction', raw: sats, fmt: function (it) { return it.rc ? '<b>' + it.rc.sat + '%</b>' + (it.rc.badge === 'above' ? ' <span class="rc-t pro">Above avg</span>' : it.rc.badge === 'below' ? ' <span class="rc-t con">Below avg</span>' : '') : '—'; }, win: function (it) { return it.rc && it.rc.sat === maxSat; } });
+      rows.push({ label: '1st-year issues', raw: y1s, fmt: function (it) { return it.rc ? '<b>' + it.rc.y1.toFixed(1) + '%</b>' + (it.rc.avg_y1 != null ? ' <small style="color:var(--muted)">(avg ' + it.rc.avg_y1.toFixed(1) + '%)</small>' : '') : '—'; }, win: function (it) { return it.rc && it.rc.y1 === minY1; } });
+      rows.push({ label: 'Lifetime issue rate', raw: lifes, fmt: function (it) { return it.rc ? '<b>' + it.rc.life.toFixed(1) + '%</b>' : '—'; }, win: function (it) { return it.rc && it.rc.life === minLife; } });
+      rows.push({ label: 'What owners like', raw: items.map(function (it) { return it.rc ? (it.rc.likes || []).join(',') : ''; }), fmt: function (it) { return it.rc && it.rc.likes.length ? '<div class="rc-tags">' + it.rc.likes.map(function (t) { return '<span class="rc-t pro">✓ ' + esc(t) + '</span>'; }).join('') + '</div>' : '—'; }, win: function () { return false; } });
+      rows.push({ label: 'Common complaints', raw: items.map(function (it) { return it.rc ? (it.rc.dislikes || []).join(',') : ''; }), fmt: function (it) { return it.rc && it.rc.dislikes.length ? '<div class="rc-tags">' + it.rc.dislikes.map(function (t) { return '<span class="rc-t con">! ' + esc(t) + '</span>'; }).join('') + '</div>' : '—'; }, win: function () { return false; } });
+    }
+    rows.push({ label: 'Type', raw: items.map(typeSingular), fmt: function (it) { return esc(typeSingular(it)); }, win: function () { return false; } });
+    if (hasCap) rows.push({ label: 'Capacity', raw: caps, fmt: function (it) { var c = it.cuft || it.oven_cuft; return c ? c + ' cu ft' : '—'; }, win: function (it) { return (it.cuft || it.oven_cuft) === maxCap; } });
+    if (items.some(function (it) { return it.width; })) rows.push({ label: 'Dimensions', raw: items.map(dimsOf), fmt: function (it) { return esc(dimsOf(it)); }, win: function () { return false; } });
+    if (hasDba) rows.push({ label: 'Noise level', raw: dbas, fmt: function (it) { return it.dba ? '<b>' + it.dba + ' dBA</b>' : '—'; }, win: function (it) { return it.dba === minDba; } });
+
+    var cat = state.cat;
+    if (cat === 'washer') {
+      if (items.some(function (it) { return it.agitator; })) rows.push({ label: 'Agitator / Impeller', raw: items.map(function (it) { return it.agitator || '—'; }), fmt: function (it) { return esc(cap1(it.agitator || '—')); }, win: function () { return false; } });
+      rows.push({ label: 'Stackable', raw: items.map(function (it) { return yesNo(it.stackable); }), fmt: function (it) { return yesNo(it.stackable); }, win: function () { return false; } });
+      rows.push({ label: 'Steam cycle', raw: items.map(function (it) { return yesNo(it.steam); }), fmt: function (it) { return yesNo(it.steam); }, win: function () { return false; } });
+    } else if (cat === 'refrigerator') {
+      rows.push({ label: 'Depth', raw: items.map(function (it) { return it.counter_depth === true ? 'Counter-depth' : it.counter_depth === false ? 'Standard depth' : '—'; }), fmt: function (it) { return it.counter_depth === true ? 'Counter-depth' : it.counter_depth === false ? 'Standard depth' : '—'; }, win: function () { return false; } });
+      rows.push({ label: 'Door dispenser', raw: items.map(function (it) { return it.dispenser || 'None'; }), fmt: function (it) { return esc(it.dispenser === 'Both' ? 'Ice & water' : (it.dispenser || 'None')); }, win: function () { return false; } });
+    } else if (cat === 'range') {
+      rows.push({ label: 'Fit', raw: items.map(function (it) { return it.install || '—'; }), fmt: function (it) { return esc(it.install || '—'); }, win: function () { return false; } });
+      rows.push({ label: 'Convection', raw: items.map(function (it) { return yesNo(it.convection); }), fmt: function (it) { return yesNo(it.convection); }, win: function () { return false; } });
+      rows.push({ label: 'Air fry', raw: items.map(function (it) { return yesNo(it.air_fry); }), fmt: function (it) { return yesNo(it.air_fry); }, win: function () { return false; } });
+      rows.push({ label: 'Double oven', raw: items.map(function (it) { return yesNo(it.double_oven); }), fmt: function (it) { return yesNo(it.double_oven); }, win: function () { return false; } });
+    } else if (cat === 'dishwasher') {
+      rows.push({ label: 'Third rack', raw: items.map(function (it) { return yesNo(it.third_rack); }), fmt: function (it) { return yesNo(it.third_rack); }, win: function () { return false; } });
+    } else if (cat === 'dryer') {
+      rows.push({ label: 'Steam', raw: items.map(function (it) { return yesNo(it.steam); }), fmt: function (it) { return yesNo(it.steam); }, win: function () { return false; } });
+      rows.push({ label: 'Moisture sensor', raw: items.map(function (it) { return yesNo(it.sensor); }), fmt: function (it) { return yesNo(it.sensor); }, win: function () { return false; } });
+      rows.push({ label: 'Stackable', raw: items.map(function (it) { return yesNo(it.stackable); }), fmt: function (it) { return yesNo(it.stackable); }, win: function () { return false; } });
+    }
+    rows.push({ label: 'Finishes', raw: items.map(function (it) { return it.finishes.join(', '); }), fmt: function (it) { return esc(it.finishes.map(cap1).join(', ')); }, win: function () { return false; } });
+    rows.push({ label: 'Store prices', raw: items.map(storePricesHTML), fmt: storePricesHTML, win: function () { return false; } });
+
+    var shownRows = diffOnly ? rows.filter(function (r) {
+      var u = {}; r.raw.forEach(function (v) { u[String(v)] = 1; }); return Object.keys(u).length > 1;
+    }) : rows;
+
+    var head = items.map(function (it) {
+      var o = leadOf(it), src = (it.imgs && it.imgs[o.model]) || it.image;
+      return '<th><div class="cmp-mh"><div class="cmp-mh-top">' +
+        (src ? '<div class="ph"><img src="' + esc(src) + '" alt="' + esc(it.brand + ' ' + o.model) + '"></div>' : '') +
+        '<div>' + ndBadge(it) + '<a class="ttl" href="' + esc(pagePath(it)) + '">' + esc(it.brand + ' ' + modelLabel(it)) + '</a>' +
+        '<div class="mdl">' + esc(o.model) + ' · ' + esc(cap1(o.finish)) + '</div></div></div><div class="cmp-mh-bot">' +
+        buy(it, o, 'buy', 'View at ' + esc(sname(o.s)) + ' · ' + money(o.price)) +
+        '<button type="button" class="cmp-rm" data-cmp-rm="' + esc(it.id) + '">Remove</button></div></div></th>';
+    }).join('');
+
+    var body = shownRows.map(function (r) {
+      return '<tr><th>' + esc(r.label) + '</th>' + items.map(function (it) {
+        var w = r.win(it);
+        return '<td' + (w ? ' class="win"' : '') + '>' + r.fmt(it) + (w ? '<span class="cmp-win-tag">★ Best</span>' : '') + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+
+    $('#cmpBody').innerHTML = '<table class="cmp-tbl"><thead><tr><th>Spec</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table>';
+  }
+
   /* ---------- events ---------- */
   $('#tabs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]'); if (!b || b.dataset.cat === state.cat) return;
     load(b.dataset.cat); setUrl(); catTitle(b.dataset.cat);
   });
+  $('#moreFiltersBtn').addEventListener('click', function () {
+    var p = $('#moreFiltersPanel'), open = p.hidden;
+    p.hidden = !open;
+    $('#moreFiltersBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
   $('#filters').addEventListener('click', function (e) {
+    if (e.target.id === 'closeMoreFilters') { $('#moreFiltersPanel').hidden = true; $('#moreFiltersBtn').setAttribute('aria-expanded', 'false'); return; }
+    if (e.target.id === 'resetFilters') { load(state.cat); return; }
     var c = e.target.closest('.chip');
     if (c) {
+      if (c.dataset.val !== undefined) {
+        if (c.dataset.val === '') {
+          state.f.styles.clear();
+          document.querySelectorAll('#fStyles .chip').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.val === '' ? 'true' : 'false'); });
+        } else {
+          var onS = c.getAttribute('aria-pressed') === 'true';
+          if (onS) state.f.styles.delete(c.dataset.val); else state.f.styles.add(c.dataset.val);
+          c.setAttribute('aria-pressed', onS ? 'false' : 'true');
+          var allBtn = $('#fStyles [data-val=""]');
+          if (allBtn) allBtn.setAttribute('aria-pressed', state.f.styles.size === 0 ? 'true' : 'false');
+        }
+        state.shown = PAGE; render(); return;
+      }
       var on = c.getAttribute('aria-pressed') === 'true';
       c.setAttribute('aria-pressed', on ? 'false' : 'true');
       if (c.dataset.store) { if (on) state.f.noStores.add(c.dataset.store); else state.f.noStores.delete(c.dataset.store); }
       else if (c.dataset.brand) { if (on) state.f.noBrands.add(c.dataset.brand); else state.f.noBrands.delete(c.dataset.brand); }
-      else if (c.dataset.fin) { if (on) state.f.finishes.delete(c.dataset.fin); else state.f.finishes.add(c.dataset.fin); }
-      else if (c.dataset.val) { if (on) state.f.styles.delete(c.dataset.val); else state.f.styles.add(c.dataset.val); }
       state.shown = PAGE; render(); return;
     }
-    if (e.target.id === 'resetFilters') { load(state.cat); }
   });
   $('#filters').addEventListener('change', function (e) {
     var el = e.target;
     if (el.id === 'f-price') state.f.maxPrice = Number(el.value);
+    else if (el.id === 'f-fin') { state.rowFin = {}; state.f.finishes.clear(); if (el.value) state.f.finishes.add(el.value); }
     else if (el.dataset.more) {
       var t = el.dataset.t;
       state.f.more[el.dataset.more] = el.type === 'checkbox' ? el.checked : (t === 'min' || t === 'max') ? Number(el.value) : el.value;
+    }
+    state.shown = PAGE; render();
+  });
+  $('#activeFilters').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-clear]'); if (!b) return;
+    var k = b.dataset.clear;
+    if (k === 'all') { load(state.cat); return; }
+    if (k === 'price') { state.f.maxPrice = 0; $('#f-price').value = '0'; }
+    else if (k === 'nobrand') { state.f.noBrands.clear(); document.querySelectorAll('#filters [data-brand]').forEach(function (x) { x.setAttribute('aria-pressed', 'true'); }); }
+    else if (k.indexOf('style:') === 0) {
+      var sv = k.slice(6); state.f.styles.delete(sv);
+      document.querySelectorAll('#fStyles [data-val]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.val === '' ? (state.f.styles.size === 0 ? 'true' : 'false') : (state.f.styles.has(x.dataset.val) ? 'true' : 'false')); });
+    } else if (k.indexOf('fin:') === 0) { state.f.finishes.clear(); $('#f-fin').value = ''; state.rowFin = {}; }
+    else if (k.indexOf('nostore:') === 0) {
+      var stv = k.slice(8); state.f.noStores.delete(stv);
+      var sb = $('#filters [data-store="' + stv + '"]'); if (sb) sb.setAttribute('aria-pressed', 'true');
+    } else if (k.indexOf('more:') === 0) {
+      var mkKey = k.slice(5); delete state.f.more[mkKey];
+      var inp = $('#filters [data-more="' + mkKey + '"]');
+      if (inp) { if (inp.type === 'checkbox') inp.checked = false; else inp.selectedIndex = 0; }
     }
     state.shown = PAGE; render();
   });
@@ -1094,10 +1699,41 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   $('#q').addEventListener('input', function (e) { clearTimeout(timer); timer = setTimeout(function () { state.q = e.target.value.trim(); state.shown = PAGE; render(); }, 150); });
   $('#sort').addEventListener('change', function (e) { state.sort = e.target.value; state.shown = PAGE; render(); });
   $('#fh').addEventListener('click', function (e) { var b = e.target.closest('[data-sort]'); if (!b) return; state.sort = b.dataset.sort; state.shown = PAGE; render(); });
-  $('#results').addEventListener('click', function (e) {
-    if (e.target.id === 'moreBtn') { state.shown += PAGE; render(); return; }
+  $('#topPicks').addEventListener('click', function (e) {
+    var cmp = e.target.closest('[data-cmp]'); if (cmp) { toggleCompare(cmp.dataset.cmp); return; }
     var d = e.target.closest('[data-detail]'); if (d) openDetail(d.dataset.detail);
   });
+  $('#cmpTop3Btn').addEventListener('click', function () {
+    state.cmp = state.lastItems.slice(0, 3).map(function (it) { return it.id; });
+    render();
+    openCompare();
+  });
+  $('#results').addEventListener('click', function (e) {
+    if (e.target.id === 'moreBtn') { state.shown += PAGE; render(); return; }
+    var cmp = e.target.closest('[data-cmp]'); if (cmp) { toggleCompare(cmp.dataset.cmp); return; }
+    var sw = e.target.closest('[data-row-fin]');
+    if (sw) {
+      var id = sw.dataset.rowId, it = byId(id);
+      if (it) {
+        state.rowFin[id] = sw.dataset.rowFin;
+        var row = document.getElementById('row-' + id);
+        if (row) row.outerHTML = rowHTML(it);
+      }
+      return;
+    }
+    var d = e.target.closest('[data-detail]'); if (d) openDetail(d.dataset.detail);
+  });
+  $('#cmpTray').addEventListener('click', function (e) {
+    var rm = e.target.closest('[data-cmp-rm]'); if (rm) { toggleCompare(rm.dataset.cmpRm); return; }
+    if (e.target.id === 'cmpClear') { state.cmp = []; render(); return; }
+    if (e.target.id === 'cmpOpen') openCompare();
+  });
+  $('#cmpBody').addEventListener('click', function (e) {
+    var rm = e.target.closest('[data-cmp-rm]'); if (rm) { toggleCompare(rm.dataset.cmpRm); renderCompareTable(); }
+  });
+  $('#cmpDiffOnly').addEventListener('change', renderCompareTable);
+  $('#cmpClose').addEventListener('click', function () { cmpDlg.close ? cmpDlg.close() : cmpDlg.removeAttribute('open'); });
+  cmpDlg.addEventListener('click', function (e) { if (e.target === cmpDlg) cmpDlg.close(); });
   // GA4 (only when site/brand.json names a measurement ID): which category, model and rank a click to a store came from.
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-ga]');
@@ -1113,12 +1749,6 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
     var d = e.target.closest('a[data-deals]');
     if (d && typeof window.gtag === 'function') window.gtag('event', 'deals_click', { site: 'finder', from: d.dataset.deals, category: state.cat });
   });
-  if (window.matchMedia) {
-    var narrow = window.matchMedia('(max-width: 1100px)');
-    var syncRail = function () { if (narrow.matches) $('#filtersBox').removeAttribute('open'); else $('#filtersBox').setAttribute('open', ''); };
-    if (narrow.addEventListener) narrow.addEventListener('change', syncRail); else if (narrow.addListener) narrow.addListener(syncRail);
-    syncRail();
-  }
 
   // ?cat=<category>&item=<row id>&style=<type>&store=<store> (video descriptions, deals posts).
   var qs = {};
@@ -1137,7 +1767,10 @@ dialog::backdrop { background: rgba(10, 20, 40, 0.5); }
   var first = asked || INDEX.categories[0].cat;
   if (asked) catTitle(asked);
   load(first, function () {
-    if (qs.style) { state.f.styles.add(qs.style); document.querySelectorAll('#filters [data-val]').forEach(function (c) { if (c.dataset.val === qs.style) c.setAttribute('aria-pressed', 'true'); }); }
+    if (qs.style) {
+      state.f.styles.add(qs.style);
+      document.querySelectorAll('#fStyles [data-val]').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.val === qs.style ? 'true' : 'false'); });
+    }
     if (qs.store && STORES[qs.store]) {
       Object.keys(STORES).forEach(function (s) { if (s !== qs.store) state.f.noStores.add(s); });
       document.querySelectorAll('#filters [data-store]').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.store === qs.store ? 'true' : 'false'); });
